@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#19070d">
+
+  <title>Irmak & Eren | Sonsuza Kadar Sen ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="ambient"></div>
+  <div id="snow"></div>
+
+  <header>
+    <a href="#home" class="brand">IRMAK <span>&</span> EREN</a>
+
+    <nav>
+      <a href="#tree">Yılbaşı</a>
+      <a href="#letter">Mektubum</a>
+      <a href="#memories">Hayallerimiz</a>
+      <a href="#final">Sonsuza</a>
+    </nav>
+
+    <button id="musicJump">♫ MÜZİĞİMİ SEÇ</button>
+  </header>
+
+  <!-- SİNEMATİK AÇILIŞ -->
+
+  <div id="cinematic">
+    <div class="intro-content">
+
+      <div class="intro-orbit">
+        <div class="intro-heart">♥</div>
+      </div>
+
+      <p class="eyebrow">BU KÜÇÜK DÜNYA</p>
+
+      <h1>Senin için, <em>Irmak.</em></h1>
+
+      <p>
+        Biraz kar, biraz ışık ve kalbimden sana
+        kocaman bir sürpriz...
+      </p>
+
+      <button class="btn" id="enterSite">
+        Dünyama adım at
+      </button>
+
+      <div class="intro-foot">IRMAK ✦ EREN</div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ANA SAYFA -->
+
+    <section class="hero" id="home">
+
+      <p class="eyebrow">YENİ BİR YIL • YENİ HAYALLER</p>
+
+      <h1>Irmak <span>&</span> Eren</h1>
+
+      <p class="script">En güzel hikâyem...</p>
+
+      <p class="hero-copy">
+        Bu sayfada fotoğraflar yok;
+        çünkü anlatmak istediğim en güzel şey,
+        sana söylemek istediklerim.
+      </p>
+
+      <a href="#tree" class="scroll-cue">
+        AŞAĞIYA KEŞFET ↓
+      </a>
+
+    </section>
+
+    <!-- YILBAŞI AĞACI -->
+
+    <section id="tree">
+
+      <p class="eyebrow">KIŞIN EN GÜZEL IŞIĞI</p>
+
+      <h2 class="section-title">
+        Senin için süsledim...
+      </h2>
+
+      <p class="section-copy">
+        Her ışığında sana ait küçük bir dilek saklı.
+      </p>
+
+      <div class="forest-scene">
+
+        <div class="real-tree">
+
+          <div class="tree-star">✦</div>
+
+          <div class="tree-layer layer-one"></div>
+          <div class="tree-layer layer-two"></div>
+          <div class="tree-layer layer-three"></div>
+          <div class="tree-layer layer-four"></div>
+
+          <div class="tree-trunk"></div>
+
+          <div class="tree-lights"></div>
+
+        </div>
+
+        <div class="tree-gifts">
+          <div class="gift gift-red">🎁</div>
+          <div class="gift gift-gold">🎁</div>
+          <div class="gift gift-white">🎁</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- KAR KÜRESİ -->
+
+    <section id="snowglobe">
+
+      <p class="eyebrow">KÜÇÜK BİR KIŞ MASALI</p>
+
+      <h2 class="section-title">Bizim kar küremiz</h2>
+
+      <p class="section-copy">
+        İçindeki karlar gibi, dileklerimiz de hiç bitmesin.
+      </p>
+
+      <div class="globe-area">
+
+        <div class="snow-globe" id="snowGlobe">
+
+          <div class="globe-glass">
+
+            <div class="globe-shine"></div>
+
+            <div class="globe-sky"></div>
+
+            <div class="village">
+              <div class="house house-one">🏠</div>
+              <div class="house house-two">🏡</div>
+              <div class="mini-tree">🎄</div>
+              <div class="mini-tree tree-two">🌲</div>
+            </div>
+
+            <div class="globe-snow" id="globeSnow"></div>
+
+          </div>
+
+          <div class="globe-base">
+            IRMAK <span>♥</span> EREN
+          </div>
+
+        </div>
+
+        <p class="hint">Kar yağdırmak için küreye dokun ❄️</p>
+
+      </div>
+
+    </section>
+
+    <!-- MÜZİK SEÇİMİ -->
+
+    <section id="music">
+
+      <p class="eyebrow">BİZİM ŞARKIMIZ</p>
+
+      <h2 class="section-title">Müziği sen seç</h2>
+
+      <p class="section-copy">
+        En sevdiğin şarkıyı buraya ekle.
+        Müzik sen başlatmadan çalmayacak.
+      </p>
+
+      <div class="music-box">
+
+        <div class="music-icon">🎼</div>
+
+        <input
+          type="file"
+          id="musicFile"
+          accept="audio/*"
+        >
+
+        <audio id="chosenAudio" controls hidden></audio>
+
+        <button class="btn ghost" id="clearMusic">
+          Şarkıyı kaldır
+        </button>
+
+        <p id="musicStatus">
+          Henüz müzik seçilmedi.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- AŞK MEKTUBU -->
+
+    <section id="letter">
+
+      <p class="eyebrow">KALBİMDEN SANA</p>
+
+      <h2 class="section-title">Sana bir mektubum var...</h2>
+
+      <div class="letter">
+
+        <div class="letter-icon">💌</div>
+
+        <h3>Canım Irmak,</h3>
+
+        <p>
+          Bazen bir insana ne kadar değer verdiğini
+          anlatacak kelimeler bulmak zor olur.
+        </p>
+
+        <p>
+          Sen benim için sadece güzel bir an değil,
+          daha nice güzel anı yaşamak istediğim
+          özel bir insansın.
+        </p>
+
+        <p>
+          Yeni yılda en büyük dileğim,
+          birlikte daha çok gülmek,
+          daha çok hayal kurmak
+          ve güzel anılar biriktirmek.
+        </p>
+
+        <p>
+          İyi ki varsın.
+        </p>
+
+        <div class="signature">Seni seven, Eren ❤️</div>
+
+      </div>
+
+    </section>
+
+    <!-- SEVGİ NEDENLERİ -->
+
+    <section id="reasons">
+
+      <p class="eyebrow">KÜÇÜK BİR İTİRAF</p>
+
+      <h2 class="section-title">Seni seviyorum çünkü...</h2>
+
+      <div class="reason-grid" id="reasonGrid">
+
+        <div>Gülüşün içimi ısıtıyor.</div>
+        <div>Seninle konuşmak güzel.</div>
+        <div>Varlığın bana mutluluk veriyor.</div>
+        <div>Birlikte hayal kurabiliyoruz.</div>
+        <div>En sıradan günü bile güzelleştiriyorsun.</div>
+        <div>Sen olduğun için özelsin.</div>
+
+      </div>
+
+    </section>
+
+    <!-- HAYALLERİMİZ -->
+
+    <section id="memories">
+
+      <p class="eyebrow">BİRLİKTE DAHA NİCELERİNE</p>
+
+      <h2 class="section-title">Hayallerimiz</h2>
+
+      <div class="dream-grid">
+
+        <div class="dream-card">
+          <span>🌍</span>
+          <h3>Yeni yerler</h3>
+          <p>Birlikte keşfedeceğimiz güzel yerler.</p>
+        </div>
+
+        <div class="dream-card">
+          <span>🌅</span>
+          <h3>Güzel günler</h3>
+          <p>Unutmak istemeyeceğimiz anılar.</p>
+        </div>
+
+        <div class="dream-card">
+          <span>✨</span>
+          <h3>Yeni hayaller</h3>
+          <p>Birlikte kuracağımız nice hayal.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- AŞK TESTİ -->
+
+    <section id="quiz">
+
+      <p class="eyebrow">EĞLENCELİ BİR TEST</p>
+
+      <h2 class="section-title">Beni ne kadar tanıyorsun?</h2>
+
+      <div class="quiz-box">
+
+        <h3 id="quizQuestion">
+          Sence benim en sevdiğim şey ne?
+        </h3>
+
+        <div id="quizOptions">
+
+          <button>Seninle konuşmak</button>
+          <button>Birlikte gülmek</button>
+          <button>Hepsi ❤️</button>
+
+        </div>
+
+        <p id="quizResult"></p>
+
+      </div>
+
+    </section>
+
+    <!-- AŞK KAVANOZU -->
+
+    <section id="jar">
+
+      <p class="eyebrow">SANA KÜÇÜK NOTLAR</p>
+
+      <h2 class="section-title">Aşk kavanozu</h2>
+
+      <div class="jar-grid">
+
+        <button>💗<span>Bir not aç</span></button>
+        <button>🌷<span>Bir not aç</span></button>
+        <button>⭐<span>Bir not aç</span></button>
+        <button>🕊️<span>Bir not aç</span></button>
+        <button>🎀<span>Bir not aç</span></button>
+        <button>💫<span>Bir not aç</span></button>
+
+      </div>
+
+    </section>
+
+    <!-- DİLEK -->
+
+    <section id="wish">
+
+      <p class="eyebrow">YENİ YIL DİLEĞİN</p>
+
+      <h2 class="section-title">Bir dilek tut</h2>
+
+      <div class="wish-box">
+
+        <textarea id="wishInput" placeholder="Kalbinden geçen dileği yaz..."></textarea>
+
+        <button class="btn" id="wishButton">
+          Dileğimi yıldızlara gönder ✨
+        </button>
+
+        <p id="wishResult"></p>
+
+      </div>
+
+    </section>
+
+    <!-- GERİ SAYIM -->
+
+    <section id="countdown">
+
+      <p class="eyebrow">YENİ YILA</p>
+
+      <h2 class="section-title">Birlikte nice yıllara</h2>
+
+      <div id="timer" class="timer">
+        <div><strong id="days">00</strong><span>GÜN</span></div>
+        <div><strong id="hours">00</strong><span>SAAT</span></div>
+        <div><strong id="minutes">00</strong><span>DAKİKA</span></div>
+        <div><strong id="seconds">00</strong><span>SANİYE</span></div>
+      </div>
+
+    </section>
+
+    <!-- FİNAL -->
+
+    <section id="final">
+
+      <div class="final-heart">♥</div>
+
+      <p class="eyebrow">BU HİKÂYE DAHA YENİ BAŞLIYOR</p>
+
+      <h2>Sonsuza Kadar Sen</h2>
+
+      <p>Yeni yılda da, sonraki bütün yıllarda da...</p>
+
+      <div class="final-names">IRMAK <span>∞</span> EREN</div>
+
+      <p class="final-love">Seni çok seviyorum. ❤️</p>
+
+    </section>
+
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close">×</button>
+      <div id="modalIcon">💌</div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <footer>Sevgiyle hazırlandı · IRMAK & EREN ❤️</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+"""
+(base/"index.html").write_text(html, encoding="utf-8")
+print("index.html hazırlandı.")
+text("1/3 — index.html hazır. Şimdi sıradaki dosya style.css olacak.")
