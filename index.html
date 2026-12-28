@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#210609">
+  <meta name="description" content="Irmak ve Eren için sevgiyle hazırlanmış küçük bir dünya.">
   <title>Irmak ❤️ Sonsuza Kadar Sen</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +42,9 @@
         <a href="#tree">Yılbaşı Ağacı</a>
         <a href="#globe">Kar Küresi</a>
         <a href="#letter">Mektubum</a>
+        <a href="#future-letter">Gelecek Mektubu</a>
         <a href="#surprises">Sürprizler</a>
+        <a href="#dreams">Hayallerimiz</a>
         <a href="#music">Müzik</a>
       </nav>
     </header>
@@ -178,6 +181,87 @@
       </article>
     </section>
 
+    <!-- GELECEKTEN MEKTUP -->
+    <section id="future-letter" class="section future-letter-section">
+      <p class="eyebrow">BİR GÜN GELECEKTEN</p>
+      <h2>Gelecekteki bize bir mektup</h2>
+      <p class="section-description">
+        Belki yıllar sonra bu satırları tekrar okuruz...
+      </p>
+
+      <article class="letter-card future-letter-card">
+        <div class="letter-icon">💌</div>
+        <p class="letter-to">Gelecekteki Irmak ve Eren'e,</p>
+        <p>
+          Umarım bu mektubu okuduğunuzda hâlâ birbirinize
+          aynı sevgiyle bakıyorsunuzdur.
+        </p>
+        <p>
+          Belki birlikte yeni yerler keşfettiniz, belki
+          hayallerinizin birçoğunu gerçekleştirdiniz.
+          Ama umarım en güzel şey hiç değişmemiştir:
+          Birbirinizin yanında olmaktan mutlu olmanız.
+        </p>
+        <p>
+          Bu satırları yazan Eren'in tek dileği,
+          gelecekte de Irmak'ın yüzünde güzel bir gülümseme görmek.
+        </p>
+        <div class="letter-sign">Geçmişten sevgilerle... ❤️</div>
+      </article>
+    </section>
+
+    <!-- ŞİFRELİ KUTU -->
+    <section id="secret-box" class="section secret-section">
+      <p class="eyebrow">SADECE SANA ÖZEL</p>
+      <h2>Kalbimin şifreli kutusu</h2>
+      <p class="section-description">
+        Bu kutunun içinde sana sakladığım bir mesaj var.
+      </p>
+
+      <div class="secret-card">
+        <div class="secret-icon">🔐</div>
+        <p>Özel mesajı açmak için şifreyi gir.</p>
+        <input
+          id="secretPassword"
+          type="password"
+          placeholder="Şifreyi yaz..."
+          autocomplete="off"
+          aria-label="Şifre"
+        >
+        <button id="unlockSecret" class="gold-button" type="button">
+          Kutuyu aç ♥
+        </button>
+        <p id="secretFeedback" aria-live="polite"></p>
+        <div id="secretMessage" class="hidden">
+          <h3>Başardın Irmak! ❤️</h3>
+          <p>
+            En güzel sır şu: Bu dünyada seni tanımış olmak
+            benim için çok özel.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- YILDIZ HARİTASI -->
+    <section id="stars-map" class="section stars-section">
+      <p class="eyebrow">AYNI GÖKYÜZÜNÜN ALTINDA</p>
+      <h2>Bizim yıldız haritamız</h2>
+      <p class="section-description">
+        Gökyüzündeki her yıldız bize güzel bir anı hatırlatsın.
+      </p>
+
+      <div class="star-map" id="starMap">
+        <span class="map-star" data-message="İlk güzel anılarımıza... ✨">✦</span>
+        <span class="map-star" data-message="Birlikte kurduğumuz hayallere... ❤️">✧</span>
+        <span class="map-star" data-message="Her zaman yan yana olacağımız günlere...">★</span>
+        <span class="map-star" data-message="Gülüşünün hiç eksik olmadığı yarınlara...">✦</span>
+        <span class="map-star" data-message="Sonsuza kadar sürecek hikâyemize...">✧</span>
+        <span class="map-star" data-message="İyi ki sen, Irmak.">★</span>
+        <div class="star-map-caption">IRMAK ✦ EREN</div>
+      </div>
+      <p class="star-hint">Yıldızlara dokun, sana bir dilek söylesinler.</p>
+    </section>
+
     <!-- NEDEN SEN -->
     <section class="section reasons-section">
       <p class="eyebrow">KÜÇÜK AMA GERÇEK</p>
@@ -230,6 +314,173 @@
         <button class="surprise-card" data-message="Bu hikâyenin en güzel tarafı sensin. Sonsuza kadar sen. ❤️">
           <span>💍</span><strong>En özel mesaj</strong><small>Son hediyen</small>
         </button>
+      </div>
+    </section>
+
+    <!-- 7 SÜRPRİZ KUTUSU -->
+    <section id="seven-surprises" class="section seven-surprises-section">
+      <p class="eyebrow">YEDİ KÜÇÜK MUTLULUK</p>
+      <h2>Senin için 7 sürpriz</h2>
+      <p class="section-description">
+        Her kutuda sana özel başka bir mesaj saklı.
+      </p>
+
+      <div class="surprise-grid seven-surprise-grid">
+        <button class="surprise-card seven-box" data-message="Birinci sürpriz: İyi ki hayatımdasın Irmak. ❤️">
+          <span>🎁</span><strong>1. Hediye</strong><small>Dokun ve aç</small>
+        </button>
+        <button class="surprise-card seven-box" data-message="İkinci sürpriz: Gülüşün benim en sevdiğim manzara.">
+          <span>🌹</span><strong>2. Hediye</strong><small>Dokun ve aç</small>
+        </button>
+        <button class="surprise-card seven-box" data-message="Üçüncü sürpriz: Seninle her gün yeni bir macera.">
+          <span>✨</span><strong>3. Hediye</strong><small>Dokun ve aç</small>
+        </button>
+        <button class="surprise-card seven-box" data-message="Dördüncü sürpriz: Sana kocaman bir sarılma! 🧸">
+          <span>🧸</span><strong>4. Hediye</strong><small>Dokun ve aç</small>
+        </button>
+        <button class="surprise-card seven-box" data-message="Beşinci sürpriz: Hayallerimizin hepsini birlikte gerçekleştirelim.">
+          <span>🌙</span><strong>5. Hediye</strong><small>Dokun ve aç</small>
+        </button>
+        <button class="surprise-card seven-box" data-message="Altıncı sürpriz: Sen benim en güzel tesadüfümsün.">
+          <span>💗</span><strong>6. Hediye</strong><small>Dokun ve aç</small>
+        </button>
+        <button class="surprise-card seven-box" data-message="Yedinci sürpriz: Sonsuza kadar sen, Irmak. ❤️">
+          <span>💍</span><strong>7. Hediye</strong><small>Son sürpriz</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- BİRLİKTE HAYALLERİMİZ -->
+    <section id="dreams" class="section dreams-section">
+      <p class="eyebrow">BİR GÜN GERÇEK OLSUN</p>
+      <h2>Birlikte hayallerimiz</h2>
+      <p class="section-description">
+        Henüz yaşamadığımız, ama hayalini kurduğumuz güzel günler...
+      </p>
+
+      <div class="reason-grid dreams-grid">
+        <article class="reason-card dream-card">
+          <span>💍</span>
+          <h3>Birlikte bir hayat</h3>
+          <p>Bir gün aynı evde, aynı hayallere uyanmak.</p>
+        </article>
+        <article class="reason-card dream-card">
+          <span>✈️</span>
+          <h3>Tatile gitmek</h3>
+          <p>Birlikte yeni yerler keşfetmek ve güzel anılar biriktirmek.</p>
+        </article>
+        <article class="reason-card dream-card">
+          <span>🌸</span>
+          <h3>Küçük bir aile</h3>
+          <p>Bir gün bir kız çocuğuyla kocaman bir aile olmayı hayal etmek.</p>
+        </article>
+        <article class="reason-card dream-card">
+          <span>⛵</span>
+          <h3>Denizin üstünde</h3>
+          <p>Bir teknede, sadece ikimiz, suyun üstünde güzel bir gün geçirmek.</p>
+        </article>
+        <article class="reason-card dream-card">
+          <span>🍝</span>
+          <h3>Birlikte yemek yapmak</h3>
+          <p>Mutfakta gülerek kendi tarifimizi hazırlamak.</p>
+        </article>
+        <article class="reason-card dream-card">
+          <span>🏡</span>
+          <h3>Hayalimizdeki ev</h3>
+          <p>Birlikte sıcak, huzurlu ve sevgi dolu bir yuva kurmak.</p>
+        </article>
+        <article class="reason-card dream-card">
+          <span>🌌</span>
+          <h3>Yıldızları izlemek</h3>
+          <p>Bir gece gökyüzüne bakıp hayallerimizi konuşmak.</p>
+        </article>
+        <article class="reason-card dream-card">
+          <span>❤️</span>
+          <h3>Her gün yeniden</h3>
+          <p>Her gün birbirimizi seçmek ve güzel anılar biriktirmek.</p>
+        </article>
+      </div>
+
+      <p class="dream-ending">
+        Henüz yaşamadığımız binlerce güzel anı var.
+        Ben hepsini seninle yaşamak istiyorum, Irmak. ❤️
+      </p>
+    </section>
+
+    <!-- KALBE DOKUN -->
+    <section id="touch-heart" class="section touch-heart-section">
+      <p class="eyebrow">KALBİMİN SESİ</p>
+      <h2>Kalbime dokun</h2>
+      <p class="section-description">
+        Kalbe dokunduğunda sana küçük bir mesajım olacak.
+      </p>
+
+      <button id="touchHeartButton" class="touch-heart-button" type="button" aria-label="Kalbe dokun">
+        <span>♥</span>
+      </button>
+      <p id="touchHeartMessage" class="touch-heart-message">
+        Burada senin için atan bir kalp var.
+      </p>
+    </section>
+
+    <!-- AŞKIMIZIN FRAGMANI -->
+    <section id="trailer" class="section trailer-section">
+      <p class="eyebrow">BİZİM HİKÂYEMİZ</p>
+      <h2>Aşkımızın fragmanı</h2>
+      <p class="section-description">
+        Başrollerinde Irmak ve Eren'in olduğu küçük bir hikâye...
+      </p>
+
+      <div class="trailer-card">
+        <div class="trailer-scene">
+          <span class="trailer-stars">✦　✧　✦</span>
+          <div class="trailer-heart">♥</div>
+          <p>Bir gün iki güzel kalp karşılaştı...</p>
+        </div>
+        <div class="trailer-copy">
+          <span>YAKINDA HER GÜNÜMÜZDE</span>
+          <h3>Irmak & Eren</h3>
+          <p>Birlikte yazdığımız hikâye daha yeni başlıyor.</p>
+          <button id="playTrailer" class="gold-button" type="button">
+            Fragmanı başlat ▶
+          </button>
+          <p id="trailerMessage" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SONSUZLUK BUTONU -->
+    <section id="infinity" class="section infinity-section">
+      <p class="eyebrow">BİR SONU YOK</p>
+      <h2>Sonsuzluğa dokun</h2>
+      <p class="section-description">
+        Çünkü sana olan sevgimin sonu yok.
+      </p>
+      <button id="infinityButton" class="infinity-button" type="button" aria-label="Sonsuzluk">
+        ∞
+      </button>
+      <p id="infinityMessage" class="infinity-message">
+        Bir kalp, iki isim, sonsuz bir hikâye. ❤️
+      </p>
+    </section>
+
+    <!-- SEVGİ SAYACI -->
+    <section id="love-counter" class="section love-counter-section">
+      <p class="eyebrow">BİRLİKTE GEÇEN ZAMAN</p>
+      <h2>Seni ne kadar seviyorum?</h2>
+      <p class="section-description">
+        Her saniye, sana olan sevgimi hatırlatsın.
+      </p>
+
+      <div class="love-counter-card">
+        <div class="counter-heart">♥</div>
+        <div class="love-counter">
+          <div><strong id="loveDays">0</strong><span>Gün</span></div>
+          <div><strong id="loveHours">0</strong><span>Saat</span></div>
+          <div><strong id="loveMinutes">0</strong><span>Dakika</span></div>
+          <div><strong id="loveSeconds">0</strong><span>Saniye</span></div>
+        </div>
+        <p>İyi ki bizim hikâyemiz var. ❤️</p>
       </div>
     </section>
 
