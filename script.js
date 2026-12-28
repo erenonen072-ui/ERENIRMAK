@@ -1,374 +1,244 @@
 
-// =====================================
-// IRMAK & EREN ❤️
-// SONSUZA KADAR SEN
-// =====================================
+/* ==========================================
+   IRMAK & EREN — CHRISTMAS LOVE WEBSITE
+========================================== */
 
+/* ELEMENTS */
 
-// 1. SİNEMATİK AÇILIŞ
+const intro = document.getElementById("intro");
+const mainSite = document.getElementById("mainSite");
+const enterButton = document.getElementById("enterButton");
+const snow = document.getElementById("snow");
 
-const enterButton = document.getElementById("enterSite");
-const cinematic = document.getElementById("cinematic");
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
+
+const globe = document.getElementById("shakeGlobe");
+const globeSnow = document.getElementById("globeSnow");
+const globeMessage = document.getElementById("globeMessage");
+
+const surpriseCards = document.querySelectorAll(".surprise-card");
+const surpriseResult = document.getElementById("surpriseResult");
+
+const modal = document.getElementById("messageModal");
+const modalMessage = document.getElementById("modalMessage");
+const closeModal = document.getElementById("closeModal");
+
+const heartButton = document.getElementById("heartButton");
+const heartRain = document.getElementById("heartRain");
+
+/* OPENING */
 
 enterButton.addEventListener("click", () => {
-  cinematic.classList.add("hide");
-
-  createHeartExplosion();
+  intro.classList.add("hide");
 
   setTimeout(() => {
-    cinematic.style.display = "none";
-  }, 1300);
+    intro.classList.add("hidden");
+    mainSite.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, 900);
+
+  createHeartBurst(
+    window.innerWidth / 2,
+    window.innerHeight / 2,
+    20
+  );
 });
 
-
-// 2. KAR YAĞIŞI
-
-const snowContainer = document.getElementById("snow");
+/* SNOW ANIMATION */
 
 function createSnow() {
-  const snow = document.createElement("div");
+  if (!snow) return;
 
-  snow.className = "flake";
-  snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+  const amount = window.innerWidth < 600 ? 35 : 65;
 
-  snow.style.left = Math.random() * 100 + "vw";
-  snow.style.fontSize = (Math.random() * 12 + 7) + "px";
-  snow.style.opacity = Math.random() * 0.7 + 0.3;
-  snow.style.animationDuration = (Math.random() * 8 + 7) + "s";
-  snow.style.setProperty(
-    "--drift",
-    (Math.random() * 160 - 80) + "px"
-  );
+  for (let i = 0; i < amount; i++) {
+    const flake = document.createElement("span");
 
-  snowContainer.appendChild(snow);
+    flake.className = "snowflake";
+    flake.textContent = Math.random() > 0.5 ? "❄" : "•";
 
-  setTimeout(() => {
-    snow.remove();
-  }, 16000);
-}
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+    flake.style.animationDelay = (-Math.random() * 15) + "s";
+    flake.style.fontSize = (5 + Math.random() * 12) + "px";
+    flake.style.opacity = (0.25 + Math.random() * 0.7).toString();
 
-setInterval(createSnow, 180);
-
-
-// 3. KALP PATLAMASI
-
-function createHeartExplosion() {
-  const symbols = ["❤️", "💗", "✨", "💖", "⭐"];
-
-  for (let i = 0; i < 35; i++) {
-    const heart = document.createElement("span");
-
-    heart.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
-
-    heart.style.position = "fixed";
-    heart.style.zIndex = "150";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.top = Math.random() * 100 + "vh";
-    heart.style.fontSize = Math.random() * 25 + 12 + "px";
-    heart.style.pointerEvents = "none";
-    heart.style.transition = "all 2s ease";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.style.transform =
-        "translateY(-180px) rotate(360deg) scale(0.2)";
-      heart.style.opacity = "0";
-    }, 50);
-
-    setTimeout(() => heart.remove(), 2200);
+    snow.appendChild(flake);
   }
 }
 
+createSnow();
 
-// 4. KAR KÜRESİ
+/* MOBILE MENU */
 
-const snowGlobe = document.getElementById("snowGlobe");
-const globeSnow = document.getElementById("globeSnow");
+menuButton.addEventListener("click", () => {
+  navigation.classList.toggle("open");
+
+  menuButton.textContent =
+    navigation.classList.contains("open") ? "×" : "☰";
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+    menuButton.textContent = "☰";
+  });
+});
+
+/* SNOW GLOBE */
 
 function createGlobeSnow() {
-  const flake = document.createElement("span");
+  if (!globeSnow) return;
 
-  flake.className = "globe-flake";
-  flake.textContent = "❄";
+  const amount = 55;
 
-  flake.style.left = Math.random() * 95 + "%";
-  flake.style.fontSize = Math.random() * 10 + 7 + "px";
-  flake.style.animationDuration = (Math.random() * 3 + 3) + "s";
-  flake.style.animationDelay = Math.random() * 2 + "s";
+  for (let i = 0; i < amount; i++) {
+    const flake = document.createElement("span");
 
-  globeSnow.appendChild(flake);
+    flake.className = "globe-flake";
+    flake.textContent = Math.random() > 0.6 ? "✦" : "•";
 
-  setTimeout(() => flake.remove(), 7000);
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.animationDuration = (3 + Math.random() * 6) + "s";
+    flake.style.animationDelay = (-Math.random() * 8) + "s";
+    flake.style.fontSize = (4 + Math.random() * 8) + "px";
+    flake.style.opacity = (0.3 + Math.random() * 0.7).toString();
+
+    globeSnow.appendChild(flake);
+  }
 }
 
-setInterval(createGlobeSnow, 250);
+createGlobeSnow();
 
-snowGlobe.addEventListener("click", () => {
-  snowGlobe.classList.remove("shake");
+let globeClickCount = 0;
 
-  // Animasyonu yeniden başlat
-  void snowGlobe.offsetWidth;
+globe.addEventListener("click", () => {
+  globe.classList.remove("shake");
 
-  snowGlobe.classList.add("shake");
+  void globe.offsetWidth;
 
-  // Kürenin içine yoğun kar yağdır
-  for (let i = 0; i < 35; i++) {
-    setTimeout(createGlobeSnow, i * 30);
-  }
-});
+  globe.classList.add("shake");
 
+  globeClickCount++;
 
-// 5. KENDİ MÜZİĞİNİ SEÇ
+  globeMessage.textContent =
+    globeClickCount % 3 === 0
+      ? "Bu küredeki en güzel şey sensin. ❤️"
+      : globeClickCount % 3 === 1
+        ? "Birlikte nice kış masallarına... ❄"
+        : "Seninle her mevsim güzel. ♥";
 
-const musicJump = document.getElementById("musicJump");
-const musicFile = document.getElementById("musicFile");
-const chosenAudio = document.getElementById("chosenAudio");
-const musicStatus = document.getElementById("musicStatus");
-const clearMusic = document.getElementById("clearMusic");
+  // Yeni kar parçacıkları
+  for (let i = 0; i < 15; i++) {
+    const flake = document.createElement("span");
 
-let selectedAudioUrl = null;
+    flake.className = "globe-flake";
+    flake.textContent = "❄";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.animationDuration = (2 + Math.random() * 3) + "s";
+    flake.style.fontSize = (8 + Math.random() * 10) + "px";
 
-musicJump.addEventListener("click", () => {
-  document.getElementById("music").scrollIntoView({
-    behavior: "smooth"
-  });
+    globeSnow.appendChild(flake);
 
-  setTimeout(() => musicFile.click(), 500);
-});
-
-musicFile.addEventListener("change", () => {
-  const file = musicFile.files[0];
-
-  if (!file) return;
-
-  if (selectedAudioUrl) {
-    URL.revokeObjectURL(selectedAudioUrl);
+    setTimeout(() => flake.remove(), 5000);
   }
 
-  selectedAudioUrl = URL.createObjectURL(file);
-
-  chosenAudio.src = selectedAudioUrl;
-  chosenAudio.hidden = false;
-
-  musicStatus.textContent =
-    "Şarkın hazır: " + file.name +
-    " — Dinlemek için oynat düğmesine bas.";
-
-  // Otomatik çalma yok.
-  chosenAudio.pause();
+  setTimeout(() => globe.classList.remove("shake"), 700);
 });
 
-clearMusic.addEventListener("click", () => {
-  chosenAudio.pause();
-  chosenAudio.removeAttribute("src");
-  chosenAudio.load();
-  chosenAudio.hidden = true;
+/* SURPRISE CARDS */
 
-  if (selectedAudioUrl) {
-    URL.revokeObjectURL(selectedAudioUrl);
-  }
+surpriseCards.forEach(card => {
+  card.addEventListener("click", () => {
+    const message = card.dataset.message;
 
-  selectedAudioUrl = null;
-  musicFile.value = "";
+    surpriseResult.textContent = message;
 
-  musicStatus.textContent = "Şarkı kaldırıldı. Yeni bir müzik seçebilirsin.";
-});
-
-
-// 6. AŞK TESTİ
-
-const quizQuestions = [
-  {
-    question: "Sence benim en sevdiğim şey ne?",
-    answers: [
-      "Seninle konuşmak",
-      "Birlikte gülmek",
-      "Hepsi ❤️"
-    ],
-    result: "Hepsi! Seninle olan her şey güzel. ❤️"
-  },
-  {
-    question: "Bir dilek hakkım olsa ne dilerdim?",
-    answers: [
-      "Dünyayı gezmek",
-      "Yeni bir araba",
-      "Senin mutlu olmanı"
-    ],
-    result: "En büyük dileğim senin hep mutlu olman. 💗"
-  },
-  {
-    question: "Bu hikâyenin adı ne olsun?",
-    answers: [
-      "Güzel bir tesadüf",
-      "En güzel hikâyem",
-      "Sonsuza kadar"
-    ],
-    result: "Sonsuza kadar... Çünkü en güzel hikâyem sensin. ❤️"
-  },
-  {
-    question: "Yeni yılda en çok ne istiyorum?",
-    answers: [
-      "Daha çok anı",
-      "Daha çok gülüş",
-      "Birlikte güzel günler"
-    ],
-    result: "Cevapların hepsi olabilir. Birlikte nice güzel yıllara! ✨"
-  }
-];
-
-let currentQuestion = 0;
-
-const quizQuestion = document.getElementById("quizQuestion");
-const quizOptions = document.getElementById("quizOptions");
-const quizResult = document.getElementById("quizResult");
-
-function showQuestion() {
-  const question = quizQuestions[currentQuestion];
-
-  quizQuestion.textContent = question.question;
-  quizOptions.innerHTML = "";
-  quizResult.textContent = "";
-
-  question.answers.forEach(answer => {
-    const button = document.createElement("button");
-
-    button.textContent = answer;
-
-    button.addEventListener("click", () => {
-      quizResult.textContent = question.result;
-
-      setTimeout(() => {
-        currentQuestion++;
-
-        if (currentQuestion >= quizQuestions.length) {
-          currentQuestion = 0;
-        }
-
-        showQuestion();
-      }, 2500);
-    });
-
-    quizOptions.appendChild(button);
-  });
-}
-
-showQuestion();
-
-
-// 7. AŞK KAVANOZU
-
-const loveNotes = [
-  "Gülüşün benim en sevdiğim manzara. ❤️",
-  "Seninle sıradan günler bile özel.",
-  "İyi ki hayatımdasın Irmak.",
-  "Her güzel dileğimde sen varsın.",
-  "Birlikte daha çok anı biriktirelim.",
-  "Kalbimin en güzel köşesi senin.",
-  "Seninle geçen zaman çok değerli.",
-  "Bazen tek bir mesajın bile günümü güzelleştiriyor.",
-  "İyi ki biz olmuşuz.",
-  "Sana söyleyecek güzel şeylerim hiç bitmeyecek."
-];
-
-const jarButtons = document.querySelectorAll(".jar-grid button");
-
-jarButtons.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    const noteIndex =
-      Math.floor(Math.random() * loveNotes.length);
-
-    showModal(
-      "💌",
-      "Sana küçük bir not",
-      loveNotes[noteIndex]
+    createHeartBurst(
+      window.innerWidth / 2,
+      window.innerHeight / 2,
+      12
     );
   });
 });
 
+/* MODAL */
 
-// 8. MODAL PENCERESİ
-
-const modal = document.getElementById("modal");
-const modalIcon = document.getElementById("modalIcon");
-const modalTitle = document.getElementById("modalTitle");
-const modalText = document.getElementById("modalText");
-const modalClose = document.getElementById("modalClose");
-
-function showModal(icon, title, message) {
-  modalIcon.textContent = icon;
-  modalTitle.textContent = title;
-  modalText.textContent = message;
-
-  modal.classList.add("show");
+function openModal(message) {
+  modalMessage.textContent = message;
+  modal.classList.remove("hidden");
 }
 
-modalClose.addEventListener("click", () => {
-  modal.classList.remove("show");
-});
+function closeMessageModal() {
+  modal.classList.add("hidden");
+}
+
+closeModal.addEventListener("click", closeMessageModal);
 
 modal.addEventListener("click", event => {
   if (event.target === modal) {
-    modal.classList.remove("show");
+    closeMessageModal();
   }
 });
 
-
-// 9. YENİ YIL DİLEĞİ
-
-const wishInput = document.getElementById("wishInput");
-const wishButton = document.getElementById("wishButton");
-const wishResult = document.getElementById("wishResult");
-
-wishButton.addEventListener("click", () => {
-  const wish = wishInput.value.trim();
-
-  if (!wish) {
-    wishResult.textContent = "Önce güzel bir dilek tut. ✨";
-    return;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeMessageModal();
   }
-
-  wishResult.textContent =
-    "Dileğin yıldızlara gönderildi. ✨❤️";
-
-  createHeartExplosion();
-
-  wishInput.value = "";
 });
 
+/* HEART PARTICLES */
 
-// 10. YENİ YIL GERİ SAYIMI
+function createHeartBurst(x, y, amount = 10) {
+  for (let i = 0; i < amount; i++) {
+    const heart = document.createElement("span");
+
+    heart.className = "heart-particle";
+    heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+
+    heart.style.left = (x + (Math.random() - 0.5) * 160) + "px";
+    heart.style.top = (y + (Math.random() - 0.5) * 80) + "px";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (1.3 + Math.random() * 1.2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 2600);
+  }
+}
+
+/* FINAL HEART BUTTON */
+
+heartButton.addEventListener("click", () => {
+  const x = window.innerWidth / 2;
+  const y = window.innerHeight * 0.7;
+
+  createHeartBurst(x, y, 45);
+
+  heartButton.textContent = "Benim en güzel dileğim sensin ♥";
+
+  setTimeout(() => {
+    heartButton.textContent = "Sana kocaman bir kalp ♥";
+  }, 3500);
+});
+
+/* COUNTDOWN */
 
 function updateCountdown() {
   const now = new Date();
 
-  let target = new Date(
-    now.getFullYear() + 1,
-    0,
-    1,
-    0,
-    0,
-    0
-  );
+  let targetYear = now.getFullYear();
 
-  const difference = target - now;
+  // Yeni yılın başlangıcına geri say
+  let target = new Date(targetYear + 1, 0, 1, 0, 0, 0);
 
-  const days = Math.floor(
-    difference / (1000 * 60 * 60 * 24)
-  );
+  const difference = target.getTime() - now.getTime();
 
-  const hours = Math.floor(
-    (difference / (1000 * 60 * 60)) % 24
-  );
-
-  const minutes = Math.floor(
-    (difference / (1000 * 60)) % 60
-  );
-
-  const seconds = Math.floor(
-    (difference / 1000) % 60
-  );
+  const days = Math.max(0, Math.floor(difference / 86400000));
+  const hours = Math.max(0, Math.floor((difference % 86400000) / 3600000));
+  const minutes = Math.max(0, Math.floor((difference % 3600000) / 60000));
+  const seconds = Math.max(0, Math.floor((difference % 60000) / 1000));
 
   document.getElementById("days").textContent =
     String(days).padStart(2, "0");
@@ -386,51 +256,58 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+/* MUSIC */
 
-// 11. SAYFAYA DOKUNUNCA KALPLER
+const loveMusic = document.getElementById("loveMusic");
 
-document.addEventListener("click", event => {
-  if (
-    event.target.closest("button") ||
-    event.target.closest("a") ||
-    event.target.closest("input") ||
-    event.target.closest("textarea")
-  ) {
-    return;
-  }
-
-  const heart = document.createElement("span");
-
-  heart.textContent = "♥";
-  heart.style.position = "fixed";
-  heart.style.left = event.clientX + "px";
-  heart.style.top = event.clientY + "px";
-  heart.style.color = "#ff9eaf";
-  heart.style.fontSize = "25px";
-  heart.style.zIndex = "90";
-  heart.style.pointerEvents = "none";
-  heart.style.textShadow = "0 0 15px #ff6688";
-  heart.style.transition = "all 1.5s ease";
-
-  document.body.appendChild(heart);
-
-  requestAnimationFrame(() => {
-    heart.style.transform = "translateY(-90px) scale(1.8)";
-    heart.style.opacity = "0";
-  });
-
-  setTimeout(() => heart.remove(), 1600);
+loveMusic.addEventListener("error", () => {
+  console.warn(
+    "Müzik bulunamadı. music/sarki.mp3 dosyasını kontrol et."
+  );
 });
 
+loveMusic.addEventListener("play", () => {
+  document.title = "♫ Irmak & Eren";
+});
 
-// 12. SAYFA AÇILINCA KONSOL MESAJI
+loveMusic.addEventListener("pause", () => {
+  document.title = "Irmak ❤️ Sonsuza Kadar Sen";
+});
 
-console.log(
-  "%cIRMAK ❤️ EREN",
-  "font-size:30px;color:#e8c77e;font-weight:bold;"
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(
+  ".section, .reason-card, .surprise-card, .letter-card, .music-card"
 );
 
-console.log(
-  "%cSonsuza kadar sen...",
-  "font-size:18px;color:#ffb6c3;"
-);
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    element.classList.add("reveal");
+    observer.observe(element);
+  });
+}
+
+/* SMALL INTERACTIONS */
+
+document.querySelectorAll(".tree-ornaments span").forEach(ornament => {
+  ornament.addEventListener("click", () => {
+    createHeartBurst(
+      window.innerWidth / 2,
+      window.innerHeight / 2,
+      8
+    );
+  });
+});
+
+console.log("❤️ Irmak & Eren sitesi hazır!");
