@@ -3,9 +3,8 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#210609">
-  <meta name="description" content="Irmak için hazırlanmış küçük bir yılbaşı masalı.">
   <title>Irmak ❤️ Sonsuza Kadar Sen</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,97 +16,97 @@
 <body>
 
   <div id="snow"></div>
-  <div class="ambient-glow"></div>
 
   <!-- AÇILIŞ -->
   <section id="intro" class="intro">
-    <div class="intro-stars"></div>
     <div class="intro-content">
-      <div class="intro-small">SANA ÖZEL HAZIRLANDI</div>
+      <span class="intro-label">SANA ÖZEL BİR YILBAŞI MASALI</span>
       <div class="intro-heart">♥</div>
       <h1>Irmak</h1>
-      <p>Bu küçük masalın başrolü sensin...</p>
+      <p>Bu küçük dünyanın en güzel parçası sensin...</p>
       <button id="enterButton" class="gold-button">
-        Masalımıza Başla <span>♥</span>
+        Masalımıza Başla ♥
       </button>
     </div>
   </section>
 
-  <!-- ANA SİTE -->
   <main id="mainSite" class="hidden">
 
+    <!-- MENÜ -->
     <header class="topbar">
-      <a href="#home" class="brand">I <span>♥</span> E</a>
+      <a class="brand" href="#home">I <span>♥</span> E</a>
       <button id="menuButton" class="menu-button" aria-label="Menüyü aç">☰</button>
       <nav id="navigation">
         <a href="#home">Başlangıç</a>
-        <a href="#tree">Yılbaşı</a>
+        <a href="#tree">Yılbaşı Ağacı</a>
         <a href="#globe">Kar Küresi</a>
         <a href="#letter">Mektubum</a>
         <a href="#surprises">Sürprizler</a>
+        <a href="#music">Müzik</a>
       </nav>
     </header>
 
     <!-- KARŞILAMA -->
     <section id="home" class="hero section">
-      <div class="hero-content">
-        <p class="eyebrow">IRMAK & EREN · 2027</p>
-        <h1>Sonsuza Kadar <span>Sen</span></h1>
-        <div class="gold-line"></div>
-        <p class="hero-description">
-          Yeni yılda da, sonraki bütün yıllarda da...
-          Yanımda olmasını istediğim tek kişi sensin.
-        </p>
-        <a href="#tree" class="gold-button">Hikâyemizi Keşfet ♥</a>
-      </div>
-
-      <div class="hero-decoration">
-        <span class="floating-heart">♥</span>
-        <span class="sparkle">✦</span>
-        <span class="sparkle second">✧</span>
-      </div>
-
+      <div class="hero-decoration">✦</div>
+      <p class="eyebrow">IRMAK & EREN · 2027</p>
+      <h1>Sonsuza Kadar <span>Sen</span></h1>
+      <div class="gold-line"></div>
+      <p class="hero-text">
+        Yeni yılda da, sonraki bütün yıllarda da...
+        Yanımda olmasını istediğim tek kişi sensin.
+      </p>
+      <a href="#tree" class="gold-button">Hikâyemizi Keşfet ♥</a>
       <a href="#tree" class="scroll-hint">Aşağı kaydır ↓</a>
     </section>
 
-    <!-- YILBAŞI AĞACI -->
+    <!-- AĞAÇ -->
     <section id="tree" class="section tree-section">
       <p class="eyebrow">KIŞIN EN GÜZEL ANI</p>
       <h2>Bir dileğim var...</h2>
       <p class="section-description">
-        Her ışığında seninle ilgili güzel bir dilek saklı.
+        Her ışığında sana sakladığım bir dilek var.
       </p>
 
-      <div class="tree-scene">
+      <div class="tree-scene" id="treeScene">
         <div class="tree-glow"></div>
-        <div class="tree-star">★</div>
+        <div class="tree-orbit"></div>
 
-        <!-- Gerçekçi ağaç görseli buraya gelecek -->
-        <div class="christmas-tree" role="img" aria-label="Süslenmiş yılbaşı ağacı">
+        <button class="tree-star" id="treeStar" aria-label="Yıldızına dokun">★</button>
+
+        <div class="christmas-tree">
           <div class="tree-topper">✦</div>
           <div class="tree-branch branch-1"></div>
           <div class="tree-branch branch-2"></div>
           <div class="tree-branch branch-3"></div>
           <div class="tree-branch branch-4"></div>
           <div class="tree-lights"></div>
+
           <div class="tree-ornaments">
-            <span>🔴</span><span>✨</span><span>🟡</span>
-            <span>🔴</span><span>🎀</span><span>🟡</span>
-            <span>✨</span><span>🔴</span><span>🟡</span>
+            <button data-tree-message="Sen benim en güzel dileğimsin. ❤️">🔴</button>
+            <button data-tree-message="Seninle her gün bir başka güzel.">✨</button>
+            <button data-tree-message="Birlikte nice mutlu yıllara.">🟡</button>
+            <button data-tree-message="Gülüşün hep ışığım olsun.">🎀</button>
+            <button data-tree-message="İyi ki hayatımdasın Irmak.">🔔</button>
+            <button data-tree-message="Sonsuza kadar sen.">❤️</button>
+            <button data-tree-message="Her yeni yılda yine sen.">⭐</button>
+            <button data-tree-message="En güzel hikâyemiz hiç bitmesin.">🔴</button>
+            <button data-tree-message="Seni çok seviyorum.">🟡</button>
           </div>
           <div class="tree-trunk"></div>
         </div>
 
         <div class="tree-gifts">
-          <div class="gift gift-one">🎁</div>
-          <div class="gift gift-two">🎁</div>
-          <div class="gift gift-three">🎀</div>
+          <button class="tree-gift" data-message="Benim en güzel hediyem sensin, Irmak. ❤️">🎁</button>
+          <button class="tree-gift" data-message="Yeni yılda en büyük dileğim seninle olmak.">🎀</button>
+          <button class="tree-gift" data-message="Sana kocaman bir sarılma gönderiyorum. 🧸">🎁</button>
         </div>
       </div>
 
-      <p class="tree-message">
-        Dileğim, her yeni yılda yine seninle olmak.
-      </p>
+      <button id="treeMagic" class="gold-button">
+        Ağacın ışıklarını yak ✨
+      </button>
+      <p class="tree-message">Ağacımızdaki süslere dokun, sana mesajlarım var.</p>
     </section>
 
     <!-- KAR KÜRESİ -->
@@ -121,25 +120,36 @@
       <button id="shakeGlobe" class="globe-button" aria-label="Kar küresini salla">
         <div class="snow-globe">
           <div class="globe-shine"></div>
-          <div class="globe-snow" id="globeSnow"></div>
-          <div class="globe-world">
-            <div class="globe-moon">☾</div>
-            <div class="village">
-              <div class="village-house house-one">⌂</div>
-              <div class="village-house house-two">⌂</div>
-              <div class="village-tree">♠</div>
-              <div class="village-lamp">♨</div>
-              <div class="village-snowman">☃</div>
-              <div class="village-heart">♥</div>
-            </div>
+          <div class="globe-moon">☾</div>
+          <div class="globe-stars">
+            <span>✦</span><span>✧</span><span>✦</span>
+            <span>✧</span><span>✦</span>
           </div>
+
+          <div class="globe-mountain mountain-back"></div>
+          <div class="globe-mountain mountain-front"></div>
+
+          <div class="village">
+            <div class="village-house house-one">🏠</div>
+            <div class="village-house house-two">🏡</div>
+            <div class="village-tree tree-one">🎄</div>
+            <div class="village-tree tree-two">🎄</div>
+            <div class="village-lamp">🏮</div>
+            <div class="village-snowman">☃️</div>
+            <div class="village-deer">🦌</div>
+            <div class="village-train">🚂</div>
+            <div class="village-heart">♥</div>
+          </div>
+
+          <div class="globe-snow" id="globeSnow"></div>
         </div>
+
         <div class="globe-base">
           <span>Irmak ♥ Eren</span>
         </div>
       </button>
 
-      <p class="globe-hint">Karları hareket ettirmek için küreye dokun ❄</p>
+      <p class="globe-hint">Kar küresine dokun ve karları hareketlendir ❄</p>
       <p id="globeMessage" class="globe-message">
         Bu küçük dünya bile seninle daha güzel.
       </p>
@@ -150,11 +160,11 @@
       <p class="eyebrow">KALBİMDEN SANA</p>
       <h2>Sana bir mektubum var</h2>
 
-      <div class="letter-card">
+      <article class="letter-card">
         <div class="letter-icon">✉</div>
         <p class="letter-to">Sevgili Irmak,</p>
         <p>
-          Bu yılın en güzel tarafı, hayatımda senin olman.
+          Bu yılın en güzel tarafı hayatımda senin olman.
           Bazen tek bir gülüşün bile bütün günümü güzelleştiriyor.
           Seninle kurduğum hayallerin hiç bitmesini istemiyorum.
         </p>
@@ -163,9 +173,9 @@
           biriktirmek ve her şeye rağmen birbirimizin yanında
           olmak istiyorum.
         </p>
-        <p class="letter-end">İyi ki varsın. Seni seviyorum. ♥</p>
+        <p>İyi ki varsın. Seni seviyorum. ♥</p>
         <div class="letter-sign">Sonsuza kadar senin...</div>
-      </div>
+      </article>
     </section>
 
     <!-- NEDEN SEN -->
@@ -175,24 +185,20 @@
 
       <div class="reason-grid">
         <article class="reason-card">
-          <span>♥</span>
-          <h3>Gülüşün</h3>
+          <span>♥</span><h3>Gülüşün</h3>
           <p>En sıradan günü bile güzelleştiriyor.</p>
         </article>
         <article class="reason-card">
-          <span>✨</span>
-          <h3>Varlığın</h3>
+          <span>✨</span><h3>Varlığın</h3>
           <p>Yanımda olman bana iyi geliyor.</p>
         </article>
         <article class="reason-card">
-          <span>🌙</span>
-          <h3>Hayallerimiz</h3>
-          <p>Seninle kurduğum her hayal çok özel.</p>
+          <span>🌙</span><h3>Hayallerimiz</h3>
+          <p>Seninle kurduğum her hayal özel.</p>
         </article>
         <article class="reason-card">
-          <span>💌</span>
-          <h3>Biz</h3>
-          <p>Çünkü en sevdiğim hikâye bizimki.</p>
+          <span>💌</span><h3>Biz</h3>
+          <p>En sevdiğim hikâye bizimki.</p>
         </article>
       </div>
     </section>
@@ -201,35 +207,30 @@
     <section id="surprises" class="section surprises-section">
       <p class="eyebrow">SENİN İÇİN HAZIRLANDI</p>
       <h2>Küçük sürprizler</h2>
-      <p class="section-description">Bir tanesini seç ve içindeki mesajı keşfet.</p>
+      <p class="section-description">
+        Kutulara dokun ve içindeki mesajları keşfet.
+      </p>
 
       <div class="surprise-grid">
-        <button class="surprise-card" data-message="Dünyadaki en güzel tesadüf sensin. ♥">
-          <span>🎁</span>
-          <strong>Bir hediye</strong>
-          <small>Açmak için dokun</small>
+        <button class="surprise-card" data-message="Irmak, hayatımdaki en güzel hediyelerden biri sensin. ❤️">
+          <span>🎁</span><strong>Sana özel hediyem</strong><small>Dokun ve aç</small>
         </button>
-
-        <button class="surprise-card" data-message="Birlikte geçireceğimiz nice güzel yıllara. 🥂">
-          <span>🥂</span>
-          <strong>Bir dilek</strong>
-          <small>Açmak için dokun</small>
+        <button class="surprise-card" data-message="Birlikte yaşayacağımız güzel günlere... 🥂">
+          <span>🥂</span><strong>Gelecek hayalimiz</strong><small>Bir dilek aç</small>
         </button>
-
-        <button class="surprise-card" data-message="Ne olursa olsun, gülüşünü hiç kaybetme. ❤️">
-          <span>💌</span>
-          <strong>Bir not</strong>
-          <small>Açmak için dokun</small>
+        <button class="surprise-card" data-message="Bir gün değil, her gün seni mutlu etmek istiyorum. 💌">
+          <span>💌</span><strong>Kalbimden gelen</strong><small>Sana bir mektup</small>
         </button>
-
-        <button class="surprise-card" data-message="Sana sarılabildiğim her gün benim için özel.">
-          <span>🧸</span>
-          <strong>Sıcacık bir sarılma</strong>
-          <small>Açmak için dokun</small>
+        <button class="surprise-card" data-message="Sana kocaman, sıcacık bir sarılma gönderiyorum! 🧸">
+          <span>🧸</span><strong>Sıcacık sarılma</strong><small>Dokun ve aç</small>
+        </button>
+        <button class="surprise-card" data-message="Seninle gezmek, gülmek ve yeni yerler keşfetmek istiyorum. 🌍">
+          <span>🌍</span><strong>Birlikte keşfedelim</strong><small>Hayallerimize</small>
+        </button>
+        <button class="surprise-card" data-message="Bu hikâyenin en güzel tarafı sensin. Sonsuza kadar sen. ❤️">
+          <span>💍</span><strong>En özel mesaj</strong><small>Son hediyen</small>
         </button>
       </div>
-
-      <div id="surpriseResult" class="surprise-result"></div>
     </section>
 
     <!-- MÜZİK -->
@@ -237,18 +238,18 @@
       <p class="eyebrow">BİZİM ŞARKIMIZ</p>
       <h2>Bu anın bir melodisi olsun</h2>
       <p class="section-description">
-        Şarkıyı başlat ve bu küçük anın tadını çıkar.
+        Şarkımızı başlat ve bu küçük anın tadını çıkar.
       </p>
 
       <div class="music-card">
         <div class="music-disc">♫</div>
-        <p>Irmak & Eren</p>
-        <span>Bizim küçük dünyamız</span>
+        <h3>Irmak & Eren</h3>
+        <p>Bizim küçük dünyamız</p>
         <audio id="loveMusic" controls loop preload="none">
-          <source src="music/sarki.mp3" type="audio/mpeg">
+          <source src="./musicsarki.mp3" type="audio/mpeg">
           Tarayıcın müzik oynatmayı desteklemiyor.
         </audio>
-        <small>Şarkıyı başlatmak için oynat tuşuna dokun.</small>
+        <small>Müziği başlatmak için oynat tuşuna dokun.</small>
       </div>
     </section>
 
@@ -272,18 +273,18 @@
       <div class="final-heart">♥</div>
       <p>İyi ki hayatımdasın Irmak.</p>
       <p class="final-last">Seni seviyorum. ❤️</p>
-      <button id="heartButton" class="gold-button">Sana kocaman bir kalp ♥</button>
-      <div id="heartRain"></div>
+      <button id="heartButton" class="gold-button">
+        Sana kocaman bir kalp ♥
+      </button>
     </section>
 
     <footer>
       <p>Irmak ♥ Eren</p>
       <span>Sevgiyle hazırlandı · 2027</span>
     </footer>
-
   </main>
 
-  <!-- SÜRPRİZ MESAJ PENCERESİ -->
+  <!-- MESAJ PENCERESİ -->
   <div id="messageModal" class="modal hidden">
     <div class="modal-card">
       <button id="closeModal" class="close-modal" aria-label="Kapat">×</button>
