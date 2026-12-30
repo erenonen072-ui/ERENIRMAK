@@ -433,3 +433,28 @@ if ("IntersectionObserver" in window) {
 }
 
 console.log("Irmak & Eren sitesi hazır ❤️");
+const openingDate = new Date("2026-12-31T00:00:00+03:00").getTime();
+
+const countdown = setInterval(() => {
+  const now = Date.now();
+  const distance = openingDate - now;
+
+  if (distance <= 0) {
+    clearInterval(countdown);
+    document.getElementById("countdownScreen").style.display = "none";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    String(Math.floor(distance / 86400000)).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(Math.floor(distance / 3600000) % 24).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(Math.floor(distance / 60000) % 60).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(Math.floor(distance / 1000) % 60).padStart(2, "0");
+
+}, 1000);
