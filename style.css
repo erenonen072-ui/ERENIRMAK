@@ -1437,3 +1437,84 @@ footer span {
     animation: none !important;
   }
 }
+#countdownScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: radial-gradient(circle, #751526, #180407);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.countdown-card {
+  max-width: 600px;
+  width: 100%;
+}
+
+.snowflake {
+  font-size: 65px;
+  animation: snow 3s infinite ease-in-out;
+}
+
+.countdown-card h1 {
+  color: #ffe0a0;
+  font-size: 35px;
+}
+
+.countdown-card h2 {
+  font-size: 27px;
+}
+
+.countdown-card p {
+  color: #f5d8d8;
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 35px 0;
+}
+
+.timer div {
+  background: rgba(255,255,255,.1);
+  border: 1px solid #d5aa65;
+  border-radius: 15px;
+  padding: 20px 5px;
+}
+
+.timer span {
+  display: block;
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffe0a0;
+}
+
+.timer small {
+  font-size: 10px;
+}
+
+.love {
+  font-size: 22px;
+  margin-top: 30px;
+}
+
+@keyframes snow {
+  50% {
+    transform: translateY(-12px) rotate(15deg);
+  }
+}
+
+@media(max-width:450px) {
+  .timer {
+    gap: 5px;
+  }
+
+  .timer span {
+    font-size: 23px;
+  }
+}
