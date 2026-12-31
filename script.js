@@ -3,8 +3,8 @@
    IRMAK & EREN — WEBSITE INTERACTIONS ❤️
 ====================================== */
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
 
 /* AÇILIŞ */
 const intro = $("#intro");
@@ -56,7 +56,8 @@ menuButton?.addEventListener("click", () => {
   navigation?.classList.toggle("open");
 
   if (navigation) {
-    menuButton.textContent = navigation.classList.contains("open") ? "×" : "☰";
+    menuButton.textContent =
+      navigation.classList.contains("open") ? "×" : "☰";
   }
 });
 
@@ -232,35 +233,208 @@ const unlockSecret = $("#unlockSecret");
 const secretFeedback = $("#secretFeedback");
 const secretMessage = $("#secretMessage");
 
-// İstersen bu şifreyi değiştirebilirsin.
-const SECRET_PASSWORD = "2027";
+const SECRET_PASSWORD = "15122025";
 
-unlockSecret?.addEventListener("click", () => {
+function checkSecretPassword() {
   if (!secretPassword) return;
 
   if (secretPassword.value.trim() === SECRET_PASSWORD) {
-    secretFeedback && (secretFeedback.textContent = "Doğru şifre! ❤️");
+    if (secretFeedback) {
+      secretFeedback.textContent = "Doğru şifre! ❤️";
+    }
+
     secretMessage?.classList.remove("hidden");
 
     createHeartBurst(innerWidth / 2, innerHeight / 2, 30);
   } else {
-    secretFeedback && (secretFeedback.textContent =
-      "Bu kez olmadı aşkım, tekrar dene. 💗");
+    if (secretFeedback) {
+      secretFeedback.textContent =
+        "Bu kez olmadı aşkım, tekrar dene. 💗";
+    }
 
     secretPassword.value = "";
   }
-});
+}
+
+unlockSecret?.addEventListener("click", checkSecretPassword);
 
 secretPassword?.addEventListener("keydown", event => {
-  if (event.key === "Enter") unlockSecret?.click();
+  if (event.key === "Enter") checkSecretPassword();
 });
 
-/* YILDIZ HARİTASI */
-$$(".map-star").forEach(star => {
+/* YILDIZ HARİTASI — KALP OLUŞTURMA */
+const starMap = $("#starMap");
+const mapStars = [...$$(".map-star")];
+
+const heartPositions = [
+  [50, 22],
+  [35, 12],
+  [20, 22],
+  [25, 42],
+  [50, 75],
+  [75, 42]
+];
+
+let selectedStars = [];
+
+mapStars.forEach((star, index) => {
   star.addEventListener("click", () => {
+    if (selectedStars.includes(index)) return;
+
+    selectedStars.push(index);
+    star.classList.add("star-selected");
+
+    const position = heartPositions[index] || [50, 50];
+
+    const heart = document.createElement("span");
+    heart.className = "star-heart-particle";
+    heart.textContent = "♥";
+    heart.style.left = position[0] + "%";
+    heart.style.top = position[1] + "%";
+
+    starMap?.appendChild(heart);
+
     openModal(star.dataset.message);
     createHeartBurst(innerWidth / 2, innerHeight / 2, 12);
+
+    if (selectedStars.length === mapStars.length) {
+      setTimeout(() => {
+        openModal(
+          "Yıldızlarımız birleşti ve gökyüzünde bir kalp oluştu. ❤️"
+        );
+
+        createHeartBurst(innerWidth / 2, innerHeight / 2, 45);
+      }, 500);
+    }
   });
+});
+
+/* KAZI KAZAN GİZLİ MESAJ */
+const scratchCanvas = $("#scratchCanvas");
+
+if (scratchCanvas) {
+  const ctx = scratchCanvas.getContext("2d");
+  let scratching = false;
+  let scratchStarted = false;
+
+  function setupScratchCanvas() {
+    const rect = scratchCanvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+
+    scratchCanvas.width = rect.width * ratio;
+    scratchCanvas.height = rect.height * ratio;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const gradient = ctx.createLinearGradient(
+      0, 0, rect.width, rect.height
+    );
+
+    gradient.addColorStop(0, "#f8e6b4");
+    gradient.addColorStop(.5, "#c9953e");
+    gradient.addColorStop(1, "#ffe7a4");
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    ctx.fillStyle = "#69451b";
+    ctx.font = "600 20px Poppins";
+    ctx.textAlign = "center";
+    ctx.fillText("BURAYI KAZI ✨", rect.width / 2, rect.height / 2);
+
+    ctx.font = "28px sans-serif";
+    ctx.fillText("♥", rect.width / 2, rect.height / 2 + 45);
+  }
+
+  setupScratchCanvas();
+
+  function getScratchPosition(event) {
+    const rect = scratchCanvas.getBoundingClientRect();
+
+    return {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+  }
+
+  function scratch(event) {
+    if (!scratching) return;
+
+    const position = getScratchPosition(event);
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(position.x, position.y, 23, 0, Math.PI * 2);
+    ctx.fill();
+
+    scratchStarted = true;
+  }
+
+  scratchCanvas.addEventListener("pointerdown", event => {
+    scratching = true;
+    scratchCanvas.setPointerCapture(event.pointerId);
+    scratch(event);
+  });
+
+  scratchCanvas.addEventListener("pointermove", scratch);
+
+  scratchCanvas.addEventListener("pointerup", () => {
+    scratching = false;
+  });
+
+  scratchCanvas.addEventListener("pointercancel", () => {
+    scratching = false;
+  });
+
+  scratchCanvas.addEventListener("pointerleave", () => {
+    scratching = false;
+  });
+
+  window.addEventListener("resize", () => {
+    if (!scratchStarted) setupScratchCanvas();
+  });
+}
+
+/* GELECEK MEKTUBU — 31 ARALIK 2027 */
+const futureLetterContent = $("#futureLetterContent");
+const futureLetterLock = $("#futureLetterLock");
+
+function updateFutureLetter() {
+  const unlockDate = new Date(2027, 11, 31, 0, 0, 0);
+  const now = new Date();
+
+  if (now >= unlockDate) {
+    futureLetterContent?.classList.remove("hidden");
+
+    if (futureLetterLock) {
+      futureLetterLock.textContent =
+        "Mektubun artık açıldı. Geçmişten geleceğe sevgilerle. ❤️";
+    }
+  } else {
+    futureLetterContent?.classList.add("hidden");
+
+    if (futureLetterLock) {
+      futureLetterLock.textContent =
+        "Bu mektup 31 Aralık 2027 tarihinde açılacak. ❤️";
+    }
+  }
+}
+
+updateFutureLetter();
+setInterval(updateFutureLetter, 60000);
+
+/* PERDELERİ AÇ */
+const openCurtains = $("#openCurtains");
+const curtainStage = $("#curtainStage");
+
+openCurtains?.addEventListener("click", () => {
+  curtainStage?.classList.add("curtains-open");
+
+  openCurtains.textContent = "Sürprizimiz açıldı ❤️";
+  openCurtains.disabled = true;
+
+  createHeartBurst(innerWidth / 2, innerHeight / 2, 40);
 });
 
 /* KALBE DOKUN */
@@ -360,6 +534,7 @@ heartButton?.addEventListener("click", () => {
 function updateCountdown() {
   const now = new Date();
   const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+
   const difference = Math.max(0, target.getTime() - now.getTime());
 
   const days = Math.floor(difference / 86400000);
@@ -377,12 +552,14 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 /* BİRLİKTE GEÇEN ZAMAN ❤️ */
-/* İlişki başlangıcı: 15 Aralık 2025 */
 const relationshipStart = new Date(2025, 11, 15, 0, 0, 0);
 
 function updateLoveCounter() {
   const now = new Date();
-  const difference = Math.max(0, now.getTime() - relationshipStart.getTime());
+  const difference = Math.max(
+    0,
+    now.getTime() - relationshipStart.getTime()
+  );
 
   const days = Math.floor(difference / 86400000);
   const hours = Math.floor((difference % 86400000) / 3600000);
@@ -433,28 +610,3 @@ if ("IntersectionObserver" in window) {
 }
 
 console.log("Irmak & Eren sitesi hazır ❤️");
-const openingDate = new Date("2026-12-31T00:00:00+03:00").getTime();
-
-const countdown = setInterval(() => {
-  const now = Date.now();
-  const distance = openingDate - now;
-
-  if (distance <= 0) {
-    clearInterval(countdown);
-    document.getElementById("countdownScreen").style.display = "none";
-    return;
-  }
-
-  document.getElementById("days").textContent =
-    String(Math.floor(distance / 86400000)).padStart(2, "0");
-
-  document.getElementById("hours").textContent =
-    String(Math.floor(distance / 3600000) % 24).padStart(2, "0");
-
-  document.getElementById("minutes").textContent =
-    String(Math.floor(distance / 60000) % 60).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(Math.floor(distance / 1000) % 60).padStart(2, "0");
-
-}, 1000);
