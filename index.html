@@ -2,778 +2,1541 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#210609">
-  <meta name="description" content="Irmak ve Eren için sevgiyle hazırlanmış küçük bir dünya.">
-  <title>Irmak ❤️ Sonsuza Kadar Sen</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180407">
+<title>Irmak & Eren ❤️ Sonsuza Kadar</title>
+<meta name="description" content="Irmak ve Eren için hazırlanmış özel bir kış masalı.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --wine:#390910;
+  --dark:#120509;
+  --red:#9b1d32;
+  --gold:#e9c47e;
+  --goldlight:#fff0c9;
+  --cream:#fff7ec;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--dark);
+  color:var(--cream);
+  font-family:Poppins,sans-serif;
+  overflow-x:hidden;
+}
+
+button { font:inherit; cursor:pointer; }
+
+a { color:inherit; text-decoration:none; }
+
+#snow {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+  overflow:hidden;
+}
+
+.snowflake {
+  position:absolute;
+  top:-20px;
+  color:white;
+  text-shadow:0 0 8px white;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform:translate3d(50px,110vh,0) rotate(360deg); }
+}
+
+/* NAVİGASYON */
+
+header {
+  position:fixed;
+  z-index:500;
+  top:0;
+  width:100%;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#100509c9;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #e9c47e33;
+}
+
+.logo {
+  font-family:'Great Vibes',cursive;
+  font-size:34px;
+  color:var(--gold);
+  white-space:nowrap;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.nav-links a {
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  color:#f8e9d5;
+  transition:.3s;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:8px 13px;
+  border-radius:20px;
+}
+
+/* GENEL */
+
+section {
+  position:relative;
+  padding:110px 7%;
+  text-align:center;
+  scroll-margin-top:70px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+  margin-bottom:18px;
+}
+
+h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,55px);
+  color:var(--goldlight);
+  margin-bottom:18px;
+}
+
+.description {
+  max-width:700px;
+  margin:0 auto;
+  color:#eadbd3;
+  line-height:1.9;
+}
+
+.gold-btn {
+  display:inline-block;
+  border:1px solid var(--gold);
+  border-radius:50px;
+  padding:14px 30px;
+  color:#26070d;
+  background:linear-gradient(135deg,#fff0c9,#d4a654);
+  box-shadow:0 5px 25px #e9c47e33;
+  font-weight:600;
+  transition:.3s;
+}
+
+.gold-btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px #e9c47e66;
+}
+
+.glass {
+  background:linear-gradient(135deg,#ffffff13,#ffffff04);
+  border:1px solid #e9c47e66;
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 55px #0007;
+}
+
+/* AÇILIŞ */
+
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  background:
+    linear-gradient(#18040755,#180407bb),
+    url("https://images.unsplash.com/photo-1764986313370-60a755f49ad6?auto=format&fit=crop&w=2000&q=85") center/cover;
+  transition:opacity 1s,visibility 1s;
+}
+
+#intro.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.intro-content { max-width:750px; }
+
+.intro-content h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(65px,11vw,120px);
+  color:var(--goldlight);
+  text-shadow:0 0 30px #e9c47e77;
+  margin:20px 0;
+}
+
+.intro-heart {
+  font-size:55px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform:scale(1.2); }
+}
+
+.intro-content p {
+  margin:20px 0 30px;
+  line-height:1.8;
+}
+
+/* ANA SAHNE */
+
+#home {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,#100509d9 0%,#10050988 55%,#10050933),
+    linear-gradient(0deg,#100509,#10050900 45%),
+    url("https://images.unsplash.com/photo-1764986313370-60a755f49ad6?auto=format&fit=crop&w=2400&q=90") center/cover;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:900px;
+  text-align:center;
+  padding-top:50px;
+}
+
+.hero-small {
+  letter-spacing:7px;
+  color:var(--gold);
+  font-size:13px;
+}
+
+.hero-title {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(75px,12vw,145px);
+  color:var(--goldlight);
+  line-height:1.15;
+  margin:25px 0;
+  text-shadow:0 0 35px #e9c47e55;
+}
+
+.hero-title span { color:#ff6877; }
+
+.hero-content p {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+.hero-scroll {
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  border:1px solid var(--gold);
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:var(--gold);
+}
+
+/* AĞAÇ */
+
+#tree {
+  background:linear-gradient(180deg,#16060b,#10201d);
+}
+
+.tree-photo-frame {
+  position:relative;
+  max-width:850px;
+  height:520px;
+  margin:35px auto;
+  overflow:hidden;
+  border:1px solid var(--gold);
+  border-radius:18px;
+  box-shadow:0 25px 80px #000b;
+}
+
+.tree-photo {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 8s ease;
+}
+
+.tree-photo-frame:hover .tree-photo { transform:scale(1.06); }
+
+.tree-shade {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#10050999,transparent 55%,#10050922);
+  pointer-events:none;
+}
+
+.tree-message {
+  position:absolute;
+  bottom:25px;
+  left:0;
+  right:0;
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  text-shadow:0 2px 10px black;
+}
+
+.tree-actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+/* KAR KÜRESİ */
+
+#globe {
+  background:
+    radial-gradient(ellipse at center,#18354a,#090e18 75%);
+}
+
+.globe-frame {
+  position:relative;
+  width:min(100%,550px);
+  aspect-ratio:1;
+  margin:35px auto;
+  border-radius:50%;
+  overflow:hidden;
+  border:8px solid #d3b276;
+  box-shadow:
+    inset 0 0 35px #fff6,
+    0 0 0 3px #ffffff33,
+    0 25px 65px #000b,
+    0 0 50px #b6dfff22;
+  background:#10202e;
+}
+
+.globe-frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.globe-frame::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(120deg,#ffffff77 0%,#ffffff0c 20%,transparent 55%,#ffffff22 100%);
+  border-radius:50%;
+}
+
+.globe-frame::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:5%;
+  left:13%;
+  width:22%;
+  height:55%;
+  border-radius:50%;
+  background:#ffffff27;
+  filter:blur(15px);
+  transform:rotate(25deg);
+  pointer-events:none;
+}
+
+.globe-frame.shaking {
+  animation:shakeGlobe .6s ease;
+}
+
+@keyframes shakeGlobe {
+  0%,100% { transform:rotate(0); }
+  20% { transform:rotate(-5deg); }
+  40% { transform:rotate(5deg); }
+  60% { transform:rotate(-3deg); }
+  80% { transform:rotate(3deg); }
+}
+
+.globe-base {
+  width:min(75%,390px);
+  height:65px;
+  margin:-7px auto 30px;
+  position:relative;
+  z-index:3;
+  border-radius:10px 10px 35px 35px;
+  background:linear-gradient(90deg,#321408,#bd8b43 25%,#4b1c0b 55%,#d4a85c 80%,#321408);
+  border:2px solid #d7b875;
+  box-shadow:inset 0 5px 8px #ffffff55,0 15px 30px #0009;
+}
+
+.globe-base span {
+  display:block;
+  padding-top:16px;
+  font-family:'Great Vibes',cursive;
+  font-size:27px;
+  color:#fff0c9;
+}
+
+#globeSnow {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  overflow:hidden;
+  border-radius:50%;
+}
+
+.globe-flake {
+  position:absolute;
+  top:-15px;
+  color:white;
+  text-shadow:0 0 8px white;
+  animation:globeFall linear forwards;
+}
+
+@keyframes globeFall {
+  to { transform:translateY(550px) translateX(25px); opacity:.1; }
+}
+
+/* MEKTUP */
+
+#letter {
+  background:linear-gradient(135deg,#310914,#160509);
+}
+
+.paper {
+  max-width:700px;
+  margin:30px auto;
+  padding:45px;
+  text-align:left;
+  color:#49202a;
+  background:linear-gradient(135deg,#fff7e9,#e7d0a5);
+  box-shadow:0 25px 65px #0008;
+  border:1px solid #d3b276;
+  transform:rotate(-.5deg);
+}
+
+.paper h3 {
+  font-family:'Great Vibes',cursive;
+  font-size:45px;
+  margin-bottom:20px;
+  color:#8e1d30;
+}
+
+.paper p {
+  color:#49202a;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.future-card {
+  max-width:700px;
+  margin:30px auto;
+  padding:35px;
+  border:1px solid var(--gold);
+  border-radius:18px;
+}
+
+.future-card h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+#futureContent { margin-top:20px; }
+
+.hidden { display:none !important; }
+
+/* ŞİFRELİ KUTU */
+
+#secret {
+  background:radial-gradient(ellipse,#4b101e,#130509 70%);
+}
+
+.secret-card {
+  max-width:550px;
+  margin:30px auto;
+  padding:35px;
+  border-radius:20px;
+}
+
+.secret-card input {
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid var(--gold);
+  background:#fff7ec;
+  color:#26070d;
+  margin:20px 0;
+  outline:none;
+  font-size:18px;
+  text-align:center;
+  letter-spacing:5px;
+}
+
+#secretFeedback { margin-top:15px; color:var(--gold); }
+
+/* YILDIZ HARİTASI */
+
+#stars {
+  background:linear-gradient(180deg,#080d1b,#24102b);
+}
+
+.star-map {
+  max-width:750px;
+  height:380px;
+  margin:35px auto;
+  position:relative;
+  border-radius:20px;
+  border:1px solid #b6a3db77;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 20%,#ffffff55 1px,transparent 2px),
+    radial-gradient(circle at 70% 60%,#ffffff44 1px,transparent 2px),
+    radial-gradient(ellipse,#211b3a,#090d19);
+  background-size:50px 50px,80px 80px,auto;
+}
+
+.map-star {
+  position:absolute;
+  border:0;
+  background:transparent;
+  color:#fff5c9;
+  font-size:25px;
+  text-shadow:0 0 12px white,0 0 25px #e9c47e;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity:.5; transform:scale(.9); }
+  to { opacity:1; transform:scale(1.2); }
+}
+
+.map-star.selected { color:#ff7895; }
+
+/* KAZI KARTI */
+
+#scratch {
+  background:#260b15;
+}
+
+.scratch-box {
+  position:relative;
+  max-width:550px;
+  height:230px;
+  margin:35px auto;
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#fff0cf,#d4a65f);
+}
+
+#scratchMessage {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:25px;
+  text-align:center;
+  color:#51101d;
+  font-family:'Great Vibes',cursive;
+  font-size:40px;
+}
+
+#scratchCanvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:crosshair;
+}
+
+/* SÜRPRİZLER */
+
+#surprises {
+  background:linear-gradient(180deg,#1d070e,#3d0c18);
+}
+
+.cards {
+  max-width:1100px;
+  margin:35px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card {
+  border:1px solid #d5ad6a77;
+  border-radius:17px;
+  overflow:hidden;
+  background:#1a080d;
+  text-align:center;
+  transition:.4s;
+  box-shadow:0 15px 35px #0006;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  border-color:var(--gold);
+}
+
+.card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+}
+
+.card-body { padding:22px; }
+
+.card h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.card p {
+  color:#e7d7ce;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+.card button {
+  background:transparent;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  padding:9px 18px;
+  color:var(--gold);
+}
+
+/* KALP */
+
+#heart {
+  background:radial-gradient(ellipse,#541021,#16050b);
+}
+
+.big-heart {
+  display:inline-block;
+  font-size:110px;
+  border:0;
+  background:transparent;
+  filter:drop-shadow(0 0 20px #ff496d);
+  animation:pulse 1.5s infinite;
+}
+
+#heartMessage {
+  margin-top:20px;
+  color:var(--goldlight);
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+}
+
+/* HAYALLER */
+
+#dreams {
+  background:linear-gradient(135deg,#162a35,#210b1a);
+}
+
+.dream-card {
+  max-width:650px;
+  margin:30px auto;
+  padding:35px;
+  border-radius:20px;
+  line-height:2;
+}
+
+/* MÜZİK */
+
+#music {
+  background:#16060b;
+}
+
+.music-card {
+  max-width:550px;
+  margin:30px auto;
+  padding:35px;
+  border-radius:20px;
+}
+
+.music-card audio { width:100%; margin-top:20px; }
+
+/* SAYAÇ */
+
+#counter {
+  background:radial-gradient(ellipse,#641529,#15050a);
+}
+
+.timer {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:30px 0;
+}
+
+.timer-box {
+  min-width:85px;
+  padding:20px 12px;
+  border:1px solid #e9c47e88;
+  border-radius:14px;
+  background:#ffffff0b;
+}
+
+.timer-box strong {
+  display:block;
+  font-size:30px;
+  color:var(--goldlight);
+}
+
+.timer-box small {
+  color:var(--gold);
+}
+
+.love-counter {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.love-counter div {
+  min-width:75px;
+  padding:15px;
+  border:1px solid #e9c47e55;
+  border-radius:12px;
+  background:#ffffff0a;
+}
+
+.love-counter strong {
+  display:block;
+  color:var(--gold);
+  font-size:24px;
+}
+
+/* SON */
+
+#final {
+  min-height:85vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:
+    linear-gradient(#18040766,#180407ee),
+    url("https://images.unsplash.com/photo-1764986313370-60a755f49ad6?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+
+#final h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(65px,12vw,130px);
+}
+
+#final p {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+}
+
+/* MODAL */
+
+#modal {
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:#000b;
+  backdrop-filter:blur(10px);
+}
+
+#modal.open { display:flex; }
+
+.modal-card {
+  position:relative;
+  max-width:500px;
+  width:100%;
+  padding:45px 30px;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#5a1021,#1b050a);
+  box-shadow:0 25px 80px #000b;
+  animation:modalIn .35s ease;
+}
+
+@keyframes modalIn {
+  from { opacity:0; transform:scale(.8); }
+  to { opacity:1; transform:scale(1); }
+}
+
+#modalText {
+  font-family:'Playfair Display',serif;
+  color:var(--goldlight);
+  line-height:1.9;
+  font-size:20px;
+}
+
+#closeModal {
+  position:absolute;
+  right:15px;
+  top:10px;
+  background:none;
+  border:0;
+  color:var(--gold);
+  font-size:25px;
+}
+
+/* GÖRÜNME ANİMASYONU */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s,transform .8s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer {
+  padding:30px 15px;
+  text-align:center;
+  color:var(--gold);
+  background:#0c0306;
+  border-top:1px solid #e9c47e33;
+  font-size:13px;
+}
+
+/* TELEFON */
+
+@media(max-width:850px) {
+  .menu-btn { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:70px;
+    right:5%;
+    left:5%;
+    padding:20px;
+    flex-direction:column;
+    align-items:stretch;
+    background:#1a070df5;
+    border:1px solid #e9c47e66;
+    border-radius:15px;
+  }
+
+  .nav-links.open { display:flex; }
+
+  .nav-links a { padding:8px; }
+
+  .tree-photo-frame { height:390px; }
+}
+
+@media(max-width:600px) {
+  section { padding:90px 6%; }
+
+  .hero-content p { font-size:16px; }
+
+  .hero-title { font-size:75px; }
+
+  .tree-photo-frame { height:330px; }
+
+  .globe-frame { width:95%; }
+
+  .paper { padding:25px; }
+
+  .timer-box { min-width:68px; padding:13px 7px; }
+
+  .timer-box strong { font-size:24px; }
+
+  .star-map { height:300px; }
+
+  .card img { height:170px; }
+
+  #final h2 { font-size:65px; }
+}
+</style>
 </head>
 
 <body>
-  <div id="snow"></div>
 
-  <!-- AÇILIŞ -->
-  <section id="intro" class="intro">
-    <div class="intro-content">
-      <span class="intro-label">SANA ÖZEL BİR YILBAŞI MASALI</span>
-      <div class="intro-heart">♥</div>
-      <h1>Irmak</h1>
-      <p>Bu küçük dünyanın en güzel parçası sensin...</p>
-      <button id="enterButton" class="gold-button">
-        Masalımıza Başla ♥
-      </button>
-    </div>
-  </section>
-
-  <main id="mainSite" class="hidden">
-
-    <!-- MENÜ -->
-    <header class="topbar">
-      <a class="brand" href="#home">I <span>♥</span> E</a>
-
-      <button id="menuButton" class="menu-button" aria-label="Menüyü aç">
-        ☰
-      </button>
-
-      <nav id="navigation">
-        <a href="#home">Başlangıç</a>
-        <a href="#tree">Yılbaşı Ağacı</a>
-        <a href="#globe">Kar Küresi</a>
-        <a href="#letter">Mektubum</a>
-        <a href="#future-letter">Gelecek Mektubu</a>
-        <a href="#secret-box">Şifreli Kutu</a>
-        <a href="#stars-map">Yıldız Haritamız</a>
-        <a href="#scratch">Gizli Mesaj</a>
-        <a href="#secretScene">Son Sürpriz</a>
-        <a href="#surprises">Sürprizler</a>
-        <a href="#dreams">Hayallerimiz</a>
-        <a href="#music">Müzik</a>
-      </nav>
-    </header>
-
-    <!-- KARŞILAMA -->
-    <section id="home" class="hero section">
-      <div class="hero-decoration">✦</div>
-      <p class="eyebrow">IRMAK & EREN · 2027</p>
-
-      <h1>Sonsuza Kadar <span>Sen</span></h1>
-
-      <div class="gold-line"></div>
-
-      <p class="hero-text">
-        Yeni yılda da, sonraki bütün yıllarda da...
-        Yanımda olmasını istediğim tek kişi sensin.
-      </p>
-
-      <a href="#tree" class="gold-button">
-        Hikâyemizi Keşfet ♥
-      </a>
-
-      <a href="#tree" class="scroll-hint">
-        Aşağı kaydır ↓
-      </a>
-    </section>
-
-    <!-- YILBAŞI AĞACI -->
-    <section id="tree" class="section tree-section">
-      <p class="eyebrow">KIŞIN EN GÜZEL ANI</p>
-      <h2>Bir dileğim var...</h2>
-
-      <p class="section-description">
-        Her ışığında sana sakladığım bir dilek var.
-      </p>
-
-      <div class="tree-scene" id="treeScene">
-        <div class="tree-glow"></div>
-        <div class="tree-orbit"></div>
-
-        <button class="tree-star" id="treeStar" aria-label="Yıldızına dokun">
-          ★
-        </button>
-
-        <div class="christmas-tree">
-          <div class="tree-topper">✦</div>
-          <div class="tree-branch branch-1"></div>
-          <div class="tree-branch branch-2"></div>
-          <div class="tree-branch branch-3"></div>
-          <div class="tree-branch branch-4"></div>
-          <div class="tree-lights"></div>
-
-          <div class="tree-ornaments">
-            <button data-tree-message="Sen benim en güzel dileğimsin. ❤️">🔴</button>
-            <button data-tree-message="Seninle her gün bir başka güzel.">✨</button>
-            <button data-tree-message="Birlikte nice mutlu yıllara.">🟡</button>
-            <button data-tree-message="Gülüşün hep ışığım olsun.">🎀</button>
-            <button data-tree-message="İyi ki hayatımdasın Irmak.">🔔</button>
-            <button data-tree-message="Sonsuza kadar sen.">❤️</button>
-            <button data-tree-message="Her yeni yılda yine sen.">⭐</button>
-            <button data-tree-message="En güzel hikâyemiz hiç bitmesin.">🔴</button>
-            <button data-tree-message="Seni çok seviyorum.">🟡</button>
-          </div>
-
-          <div class="tree-trunk"></div>
-        </div>
-
-        <div class="tree-gifts">
-          <button class="tree-gift" data-message="Benim en güzel hediyem sensin, Irmak. ❤️">🎁</button>
-          <button class="tree-gift" data-message="Yeni yılda en büyük dileğim seninle olmak.">🎀</button>
-          <button class="tree-gift" data-message="Sana kocaman bir sarılma gönderiyorum. 🧸">🎁</button>
-        </div>
-      </div>
-
-      <button id="treeMagic" class="gold-button">
-        Ağacın ışıklarını yak ✨
-      </button>
-
-      <p class="tree-message">
-        Ağacımızdaki süslere dokun, sana mesajlarım var.
-      </p>
-    </section>
-
-    <!-- KAR KÜRESİ -->
-    <section id="globe" class="section globe-section">
-      <p class="eyebrow">KÜÇÜK BİR KIŞ MASALI</p>
-      <h2>Bizim kar küremiz</h2>
-
-      <p class="section-description">
-        İçinde küçük bir dünya, içinde kocaman bir sevgi...
-      </p>
-
-      <button id="shakeGlobe" class="globe-button" aria-label="Kar küresini salla">
-        <div class="snow-globe">
-          <div class="globe-shine"></div>
-          <div class="globe-moon">☾</div>
-
-          <div class="globe-stars">
-            <span>✦</span>
-            <span>✧</span>
-            <span>✦</span>
-            <span>✧</span>
-            <span>✦</span>
-          </div>
-
-          <div class="globe-mountain mountain-back"></div>
-          <div class="globe-mountain mountain-front"></div>
-
-          <div class="village">
-            <div class="village-house house-one">🏠</div>
-            <div class="village-house house-two">🏡</div>
-            <div class="village-tree tree-one">🎄</div>
-            <div class="village-tree tree-two">🎄</div>
-            <div class="village-lamp">🏮</div>
-            <div class="village-snowman">☃️</div>
-            <div class="village-deer">🦌</div>
-            <div class="village-train">🚂</div>
-            <div class="village-heart">♥</div>
-          </div>
-
-          <div class="globe-snow" id="globeSnow"></div>
-        </div>
-
-        <div class="globe-base">
-          <span>Irmak ♥ Eren</span>
-        </div>
-      </button>
-
-      <p class="globe-hint">
-        Kar küresine dokun ve karları hareketlendir ❄
-      </p>
-
-      <p id="globeMessage" class="globe-message">
-        Bu küçük dünya bile seninle daha güzel.
-      </p>
-    </section>
-
-    <!-- MEKTUP -->
-    <section id="letter" class="section letter-section">
-      <p class="eyebrow">KALBİMDEN SANA</p>
-      <h2>Sana bir mektubum var</h2>
-
-      <article class="letter-card">
-        <div class="letter-icon">✉</div>
-
-        <p class="letter-to">Sevgili Irmak,</p>
-
-        <p>
-          Bu yılın en güzel tarafı hayatımda senin olman.
-          Bazen tek bir gülüşün bile bütün günümü güzelleştiriyor.
-          Seninle kurduğum hayallerin hiç bitmesini istemiyorum.
-        </p>
-
-        <p>
-          Yeni yılda birlikte daha çok gülmek, daha çok anı
-          biriktirmek ve her şeye rağmen birbirimizin yanında
-          olmak istiyorum.
-        </p>
-
-        <p>İyi ki varsın. Seni seviyorum. ♥</p>
-
-        <div class="letter-sign">
-          Sonsuza kadar senin...
-        </div>
-      </article>
-    </section>
-
-    <!-- GELECEKTEN MEKTUP -->
-    <section id="future-letter" class="section future-letter-section">
-      <p class="eyebrow">BİR GÜN GELECEKTEN</p>
-      <h2>Gelecekteki bize bir mektup</h2>
-
-      <p class="section-description">
-        Belki yıllar sonra bu satırları tekrar okuruz...
-      </p>
-
-      <p id="futureLetterLock" class="section-description">
-        Bu mektup 31 Aralık 2027 tarihinde açılacak. ❤️
-      </p>
-
-      <article id="futureLetterContent" class="letter-card future-letter-card hidden">
-        <div class="letter-icon">💌</div>
-
-        <p class="letter-to">
-          Gelecekteki Irmak ve Eren'e,
-        </p>
-
-        <p>
-          Umarım bu mektubu okuduğunuzda hâlâ birbirinize
-          aynı sevgiyle bakıyorsunuzdur.
-        </p>
-
-        <p>
-          Belki birlikte yeni yerler keşfettiniz, belki
-          hayallerinizin birçoğunu gerçekleştirdiniz.
-          Ama umarım en güzel şey hiç değişmemiştir:
-          Birbirinizin yanında olmaktan mutlu olmanız.
-        </p>
-
-        <p>
-          Bu satırları yazan Eren'in tek dileği,
-          gelecekte de Irmak'ın yüzünde güzel bir gülümseme görmek.
-        </p>
-
-        <div class="letter-sign">
-          Geçmişten sevgilerle... ❤️
-        </div>
-      </article>
-    </section>
-
-    <!-- ŞİFRELİ KUTU -->
-    <section id="secret-box" class="section secret-section">
-      <p class="eyebrow">SADECE SANA ÖZEL</p>
-      <h2>Kalbimin şifreli kutusu</h2>
-
-      <p class="section-description">
-        Bu kutunun içinde sana sakladığım bir mesaj var.
-      </p>
-
-      <div class="secret-card">
-        <div class="secret-icon">🔐</div>
-
-        <p>Özel mesajı açmak için şifreyi gir.</p>
-
-        <input
-          id="secretPassword"
-          type="password"
-          placeholder="Şifreyi yaz..."
-          autocomplete="off"
-          aria-label="Şifre"
-        >
-
-        <button id="unlockSecret" class="gold-button" type="button">
-          Kutuyu aç ♥
-        </button>
-
-        <p id="secretFeedback" aria-live="polite"></p>
-
-        <div id="secretMessage" class="hidden">
-          <h3>Başardın Irmak! ❤️</h3>
-          <p>
-            En güzel sır şu: Bu dünyada seni tanımış olmak
-            benim için çok özel.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- YILDIZ HARİTASI -->
-    <section id="stars-map" class="section stars-section">
-      <p class="eyebrow">AYNI GÖKYÜZÜNÜN ALTINDA</p>
-      <h2>Bizim yıldız haritamız</h2>
-
-      <p class="section-description">
-        Gökyüzündeki her yıldız bize güzel bir anı hatırlatsın.
-      </p>
-
-      <div class="star-map" id="starMap">
-        <span class="map-star" data-message="İlk güzel anılarımıza... ✨">✦</span>
-        <span class="map-star" data-message="Birlikte kurduğumuz hayallere... ❤️">✧</span>
-        <span class="map-star" data-message="Her zaman yan yana olacağımız günlere...">★</span>
-        <span class="map-star" data-message="Gülüşünün hiç eksik olmadığı yarınlara...">✦</span>
-        <span class="map-star" data-message="Sonsuza kadar sürecek hikâyemize...">✧</span>
-        <span class="map-star" data-message="İyi ki sen, Irmak.">★</span>
-
-        <div class="star-map-caption">
-          IRMAK ✦ EREN
-        </div>
-      </div>
-
-      <p class="star-hint">
-        Yıldızlara dokun, sana bir dilek söylesinler.
-      </p>
-    </section>
-
-    <!-- KAZI KAZAN MESAJ -->
-    <section id="scratch" class="section">
-      <p class="eyebrow">SADECE SANA ÖZEL</p>
-      <h2>Altında bir mesaj saklı...</h2>
-
-      <p class="section-description">
-        Parmağınla veya farenle altın yüzeyi kazı. ❤️
-      </p>
-
-      <div class="scratch-card">
-        <div class="scratch-hidden-message">
-          <span>♥</span>
-          <h3>İyi ki varsın Irmak!</h3>
-          <p>Hayatımdaki en güzel şeylerden biri sensin.</p>
-          <strong>Sonsuza kadar sen. ❤️</strong>
-        </div>
-
-        <canvas id="scratchCanvas" aria-label="Gizli mesajı kazı"></canvas>
-      </div>
-
-      <p class="scratch-hint">
-        Kazımaya başla ✨
-      </p>
-    </section>
-
-    <!-- PERDELİ GİZLİ SAHNE -->
-    <section id="secretScene" class="section">
-      <p class="eyebrow">SON BİR SÜRPRİZ</p>
-      <h2>Perdelerin arkasında...</h2>
-
-      <p class="section-description">
-        Hazır olduğunda perdeyi aç. ❤️
-      </p>
-
-      <div class="curtain-stage" id="curtainStage">
-        <div class="curtain-message">
-          <span>IRMAK ❤️ EREN</span>
-          <h3>Sen benim en güzel hikâyemsin.</h3>
-          <p>İyi ki yollarımız kesişmiş.</p>
-          <strong>Sonsuza kadar sen ❤️</strong>
-        </div>
-
-        <div class="curtain curtain-left"></div>
-        <div class="curtain curtain-right"></div>
-      </div>
-
-      <button id="openCurtains" class="gold-button">
-        Perdeleri aç ♥
-      </button>
-    </section>
-
-    <!-- NEDEN SEN -->
-    <section class="section reasons-section">
-      <p class="eyebrow">KÜÇÜK AMA GERÇEK</p>
-      <h2>Seni seviyorum çünkü...</h2>
-
-      <div class="reason-grid">
-        <article class="reason-card">
-          <span>♥</span>
-          <h3>Gülüşün</h3>
-          <p>En sıradan günü bile güzelleştiriyor.</p>
-        </article>
-
-        <article class="reason-card">
-          <span>✨</span>
-          <h3>Varlığın</h3>
-          <p>Yanımda olman bana iyi geliyor.</p>
-        </article>
-
-        <article class="reason-card">
-          <span>🌙</span>
-          <h3>Hayallerimiz</h3>
-          <p>Seninle kurduğum her hayal özel.</p>
-        </article>
-
-        <article class="reason-card">
-          <span>💌</span>
-          <h3>Biz</h3>
-          <p>En sevdiğim hikâye bizimki.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SÜRPRİZLER -->
-    <section id="surprises" class="section surprises-section">
-      <p class="eyebrow">SENİN İÇİN HAZIRLANDI</p>
-      <h2>Küçük sürprizler</h2>
-
-      <p class="section-description">
-        Kutulara dokun ve içindeki mesajları keşfet.
-      </p>
-
-      <div class="surprise-grid">
-        <button class="surprise-card" data-message="Irmak, hayatımdaki en güzel hediyelerden biri sensin. ❤️">
-          <span>🎁</span>
-          <strong>Sana özel hediyem</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card" data-message="Birlikte yaşayacağımız güzel günlere... 🥂">
-          <span>🥂</span>
-          <strong>Gelecek hayalimiz</strong>
-          <small>Bir dilek aç</small>
-        </button>
-
-        <button class="surprise-card" data-message="Bir gün değil, her gün seni mutlu etmek istiyorum. 💌">
-          <span>💌</span>
-          <strong>Kalbimden gelen</strong>
-          <small>Sana bir mektup</small>
-        </button>
-
-        <button class="surprise-card" data-message="Sana kocaman, sıcacık bir sarılma gönderiyorum! 🧸">
-          <span>🧸</span>
-          <strong>Sıcacık sarılma</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card" data-message="Seninle gezmek, gülmek ve yeni yerler keşfetmek istiyorum. 🌍">
-          <span>🌍</span>
-          <strong>Birlikte keşfedelim</strong>
-          <small>Hayallerimize</small>
-        </button>
-
-        <button class="surprise-card" data-message="Bu hikâyenin en güzel tarafı sensin. Sonsuza kadar sen. ❤️">
-          <span>💍</span>
-          <strong>En özel mesaj</strong>
-          <small>Son hediyen</small>
-        </button>
-      </div>
-    </section>
-
-    <!-- 7 SÜRPRİZ KUTUSU -->
-    <section id="seven-surprises" class="section seven-surprises-section">
-      <p class="eyebrow">YEDİ KÜÇÜK MUTLULUK</p>
-      <h2>Senin için 7 sürpriz</h2>
-
-      <p class="section-description">
-        Her kutuda sana özel başka bir mesaj saklı.
-      </p>
-
-      <div class="surprise-grid seven-surprise-grid">
-        <button class="surprise-card seven-box" data-message="Birinci sürpriz: İyi ki hayatımdasın Irmak. ❤️">
-          <span>🎁</span>
-          <strong>1. Hediye</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card seven-box" data-message="İkinci sürpriz: Gülüşün benim en sevdiğim manzara.">
-          <span>🌹</span>
-          <strong>2. Hediye</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card seven-box" data-message="Üçüncü sürpriz: Seninle her gün yeni bir macera.">
-          <span>✨</span>
-          <strong>3. Hediye</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card seven-box" data-message="Dördüncü sürpriz: Sana kocaman bir sarılma! 🧸">
-          <span>🧸</span>
-          <strong>4. Hediye</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card seven-box" data-message="Beşinci sürpriz: Hayallerimizin hepsini birlikte gerçekleştirelim.">
-          <span>🌙</span>
-          <strong>5. Hediye</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card seven-box" data-message="Altıncı sürpriz: Sen benim en güzel tesadüfümsün.">
-          <span>💗</span>
-          <strong>6. Hediye</strong>
-          <small>Dokun ve aç</small>
-        </button>
-
-        <button class="surprise-card seven-box" data-message="Yedinci sürpriz: Sonsuza kadar sen, Irmak. ❤️">
-          <span>💍</span>
-          <strong>7. Hediye</strong>
-          <small>Son sürpriz</small>
-        </button>
-      </div>
-    </section>
-
-    <!-- BİRLİKTE HAYALLERİMİZ -->
-    <section id="dreams" class="section dreams-section">
-      <p class="eyebrow">BİR GÜN GERÇEK OLSUN</p>
-      <h2>Birlikte hayallerimiz</h2>
-
-      <p class="section-description">
-        Henüz yaşamadığımız, ama hayalini kurduğumuz güzel günler...
-      </p>
-
-      <div class="reason-grid dreams-grid">
-        <article class="reason-card dream-card">
-          <span>💍</span>
-          <h3>Birlikte bir hayat</h3>
-          <p>Bir gün aynı evde, aynı hayallere uyanmak.</p>
-        </article>
-
-        <article class="reason-card dream-card">
-          <span>✈️</span>
-          <h3>Tatile gitmek</h3>
-          <p>Birlikte yeni yerler keşfetmek ve güzel anılar biriktirmek.</p>
-        </article>
-
-        <article class="reason-card dream-card">
-          <span>🌸</span>
-          <h3>Küçük bir aile</h3>
-          <p>Bir gün bir kız çocuğuyla kocaman bir aile olmayı hayal etmek.</p>
-        </article>
-
-        <article class="reason-card dream-card">
-          <span>⛵</span>
-          <h3>Denizin üstünde</h3>
-          <p>Bir teknede, sadece ikimiz, suyun üstünde güzel bir gün geçirmek.</p>
-        </article>
-
-        <article class="reason-card dream-card">
-          <span>🍝</span>
-          <h3>Birlikte yemek yapmak</h3>
-          <p>Mutfakta gülerek kendi tarifimizi hazırlamak.</p>
-        </article>
-
-        <article class="reason-card dream-card">
-          <span>🏡</span>
-          <h3>Hayalimizdeki ev</h3>
-          <p>Birlikte sıcak, huzurlu ve sevgi dolu bir yuva kurmak.</p>
-        </article>
-
-        <article class="reason-card dream-card">
-          <span>🌌</span>
-          <h3>Yıldızları izlemek</h3>
-          <p>Bir gece gökyüzüne bakıp hayallerimizi konuşmak.</p>
-        </article>
-
-        <article class="reason-card dream-card">
-          <span>❤️</span>
-          <h3>Her gün yeniden</h3>
-          <p>Her gün birbirimizi seçmek ve güzel anılar biriktirmek.</p>
-        </article>
-      </div>
-
-      <p class="dream-ending">
-        Henüz yaşamadığımız binlerce güzel anı var.
-        Ben hepsini seninle yaşamak istiyorum, Irmak. ❤️
-      </p>
-    </section>
-
-    <!-- KALBE DOKUN -->
-    <section id="touch-heart" class="section touch-heart-section">
-      <p class="eyebrow">KALBİMİN SESİ</p>
-      <h2>Kalbime dokun</h2>
-
-      <p class="section-description">
-        Kalbe dokunduğunda sana küçük bir mesajım olacak.
-      </p>
-
-      <button id="touchHeartButton" class="touch-heart-button" type="button" aria-label="Kalbe dokun">
-        <span>♥</span>
-      </button>
-
-      <p id="touchHeartMessage" class="touch-heart-message">
-        Burada senin için atan bir kalp var.
-      </p>
-    </section>
-
-    <!-- AŞKIMIZIN FRAGMANI -->
-    <section id="trailer" class="section trailer-section">
-      <p class="eyebrow">BİZİM HİKÂYEMİZ</p>
-      <h2>Aşkımızın fragmanı</h2>
-
-      <p class="section-description">
-        Başrollerinde Irmak ve Eren'in olduğu küçük bir hikâye...
-      </p>
-
-      <div class="trailer-card">
-        <div class="trailer-scene">
-          <span class="trailer-stars">✦　✧　✦</span>
-          <div class="trailer-heart">♥</div>
-          <p>Bir gün iki güzel kalp karşılaştı...</p>
-        </div>
-
-        <div class="trailer-copy">
-          <span>YAKINDA HER GÜNÜMÜZDE</span>
-          <h3>Irmak & Eren</h3>
-          <p>Birlikte yazdığımız hikâye daha yeni başlıyor.</p>
-
-          <button id="playTrailer" class="gold-button" type="button">
-            Fragmanı başlat ▶
-          </button>
-
-          <p id="trailerMessage" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SONSUZLUK -->
-    <section id="infinity" class="section infinity-section">
-      <p class="eyebrow">BİR SONU YOK</p>
-      <h2>Sonsuzluğa dokun</h2>
-
-      <p class="section-description">
-        Çünkü sana olan sevgimin sonu yok.
-      </p>
-
-      <button id="infinityButton" class="infinity-button" type="button" aria-label="Sonsuzluk">
-        ∞
-      </button>
-
-      <p id="infinityMessage" class="infinity-message">
-        Bir kalp, iki isim, sonsuz bir hikâye. ❤️
-      </p>
-    </section>
-
-    <!-- SEVGİ SAYACI -->
-    <section id="love-counter" class="section love-counter-section">
-      <p class="eyebrow">BİRLİKTE GEÇEN ZAMAN</p>
-      <h2>Seni ne kadar seviyorum?</h2>
-
-      <p class="section-description">
-        Her saniye, sana olan sevgimi hatırlatsın.
-      </p>
-
-      <div class="love-counter-card">
-        <div class="counter-heart">♥</div>
-
-        <div class="love-counter">
-          <div>
-            <strong id="loveDays">0</strong>
-            <span>Gün</span>
-          </div>
-
-          <div>
-            <strong id="loveHours">0</strong>
-            <span>Saat</span>
-          </div>
-
-          <div>
-            <strong id="loveMinutes">0</strong>
-            <span>Dakika</span>
-          </div>
-
-          <div>
-            <strong id="loveSeconds">0</strong>
-            <span>Saniye</span>
-          </div>
-        </div>
-
-        <p>İyi ki bizim hikâyemiz var. ❤️</p>
-      </div>
-    </section>
-
-    <!-- MÜZİK -->
-    <section id="music" class="section music-section">
-      <p class="eyebrow">BİZİM ŞARKIMIZ</p>
-      <h2>Bu anın bir melodisi olsun</h2>
-
-      <p class="section-description">
-        Şarkımızı başlat ve bu küçük anın tadını çıkar.
-      </p>
-
-      <div class="music-card">
-        <div class="music-disc">♫</div>
-        <h3>Irmak & Eren</h3>
-        <p>Bizim küçük dünyamız</p>
-
-        <audio id="loveMusic" controls loop preload="none">
-          <source src="./musicsarki.mp3" type="audio/mpeg">
-          Tarayıcın müzik oynatmayı desteklemiyor.
-        </audio>
-
-        <small>Müziği başlatmak için oynat tuşuna dokun.</small>
-      </div>
-    </section>
-
-    <!-- GERİ SAYIM -->
-    <section class="section countdown-section">
-      <p class="eyebrow">YENİ BİR BAŞLANGIÇ</p>
-      <h2>Birlikte nice yıllara</h2>
-
-      <div class="countdown">
-        <div>
-          <strong id="days">00</strong>
-          <span>Gün</span>
-        </div>
-
-        <div>
-          <strong id="hours">00</strong>
-          <span>Saat</span>
-        </div>
-
-        <div>
-          <strong id="minutes">00</strong>
-          <span>Dakika</span>
-        </div>
-
-        <div>
-          <strong id="seconds">00</strong>
-          <span>Saniye</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- FİNAL -->
-    <section class="section final-section">
-      <div class="final-stars">✦ ✧ ✦</div>
-
-      <p class="eyebrow">BU HİKÂYE BİTMESİN</p>
-
-      <h2>Sonsuza Kadar <span>Sen</span></h2>
-
-      <div class="final-heart">♥</div>
-
-      <p>İyi ki hayatımdasın Irmak.</p>
-
-      <p class="final-last">Sonsuza kadar sen ❤️</p>
-
-      <button id="heartButton" class="gold-button">
-        Sana kocaman bir kalp ♥
-      </button>
-    </section>
-
-    <footer>
-      <p>Irmak ♥ Eren</p>
-      <span>Sevgiyle hazırlandı · 2027</span>
-    </footer>
-
-  </main>
-
-  <!-- MESAJ PENCERESİ -->
-  <div id="messageModal" class="modal hidden">
-    <div class="modal-card">
-      <button id="closeModal" class="close-modal" aria-label="Kapat">
-        ×
-      </button>
-
-      <div class="modal-heart">♥</div>
-
-      <p id="modalMessage"></p>
-
-      <span>Senin için... ❤️</span>
-    </div>
+<div id="snow"></div>
+
+<!-- AÇILIŞ -->
+<div id="intro">
+  <div class="intro-content">
+    <div class="eyebrow">15.12.2025 • BİZİM HİKÂYEMİZ</div>
+    <div class="intro-heart">❤️</div>
+    <h1>Irmak & Eren</h1>
+    <p>Bu küçük dünya, sana olan sevgim için hazırlandı.<br>Hazırsan hikâyemizi keşfedelim...</p>
+    <button class="gold-btn" id="enterButton">Hikâyemizi Aç ❤️</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo">I <span style="color:#ff586e">♥</span> E</div>
+
+  <button class="menu-btn" id="menuButton">☰ Menü</button>
+
+  <nav class="nav-links" id="navigation">
+    <a href="#home">Başlangıç</a>
+    <a href="#tree">Yılbaşı Ağacı</a>
+    <a href="#globe">Kar Küresi</a>
+    <a href="#letter">Mektubum</a>
+    <a href="#future">Gelecek Mektubu</a>
+    <a href="#secret">Şifreli Kutu</a>
+    <a href="#stars">Yıldızlarımız</a>
+    <a href="#surprises">Sürprizler</a>
+    <a href="#dreams">Hayallerimiz</a>
+    <a href="#music">Müzik</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ANA SAYFA -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-small">IRMAK & EREN • BİZİM HİKÂYEMİZ</div>
+    <h1 class="hero-title">Sonsuza Kadar <span>Sen ♥</span></h1>
+    <p>Yeni yılda da, sonraki bütün yıllarda da...<br>Yanımda olmasını istediğim tek kişi sensin.</p>
+    <a href="#tree" class="gold-btn">Hikâyemizi Keşfet →</a>
+  </div>
+  <a href="#tree" class="hero-scroll">↓</a>
+</section>
+
+<!-- YILBAŞI AĞACI -->
+<section id="tree">
+  <div class="eyebrow">KIŞ MASALI</div>
+  <h2>Bizim Yılbaşı Ağacımız 🎄</h2>
+  <p class="description">Her ışığı bir anımızı, her süsü sana olan sevgimi hatırlatsın.</p>
+
+  <div class="tree-photo-frame reveal" id="treeScene">
+    <img
+      class="tree-photo"
+      src="https://images.unsplash.com/photo-1764986313370-60a755f49ad6?auto=format&fit=crop&w=1800&q=90"
+      alt="Karlar içindeki ışıklı yılbaşı ağaçları"
+      loading="lazy"
+    >
+    <div class="tree-shade"></div>
+    <div class="tree-message">Bu ağacın en güzel dileği sensin ❤️</div>
   </div>
 
-  <script src="script.js"></script>
+  <div class="tree-actions">
+    <button class="gold-btn" data-message="Yeni yılda bütün dileklerim seninle ilgili. ❤️">Bir dilek tut ✨</button>
+    <button class="gold-btn" data-message="Her yılbaşında, her mevsimde, hep seninle...">Bir anı aç ❤️</button>
+  </div>
+</section>
+
+<!-- KAR KÜRESİ -->
+<section id="globe">
+  <div class="eyebrow">KÜÇÜK BİR DÜNYA</div>
+  <h2>Bizim Kar Küremiz ❄️</h2>
+  <p class="description">Bu kürenin içinde küçük bir dünya, benim dünyamda ise sen varsın.</p>
+
+  <div class="globe-frame reveal" id="shakeGlobe">
+    <img
+      src="https://images.unsplash.com/photo-1766348416390-3ff2e49ac2c7?auto=format&fit=crop&w=1200&q=90"
+      alt="Yılbaşı süsleri ve kar küreleri"
+      loading="lazy"
+    >
+    <div id="globeSnow"></div>
+  </div>
+
+  <div class="globe-base"><span>Irmak ♥ Eren</span></div>
+
+  <button class="gold-btn" id="shakeGlobeButton">Kar Küresini Salla ❄️</button>
+  <p id="globeMessage" style="margin-top:20px">Birlikte olduğumuz her an benim için bir masal.</p>
+</section>
+
+<!-- MEKTUP -->
+<section id="letter">
+  <div class="eyebrow">KALBİMDEN SANA</div>
+  <h2>Sana Bir Mektubum Var</h2>
+
+  <article class="paper reveal">
+    <h3>Canım Irmak'ım...</h3>
+    <p>
+      Hayatıma girdiğin günden beri bazı şeyler daha güzel.
+      Bazen bir mesajın, bazen sesin, bazen sadece varlığını bilmek
+      bile günümü güzelleştiriyor.
+    </p>
+    <p>
+      Seninle daha nice anılar biriktirmek, birlikte gülmek,
+      hayaller kurmak ve her yeni yıla yan yana girmek istiyorum.
+    </p>
+    <p>
+      Sana verebileceğim en güzel söz şu:
+      Seni her geçen gün daha çok sevmek için elimden geleni yapacağım.
+    </p>
+    <p style="font-family:'Great Vibes',cursive;font-size:35px;text-align:right">
+      Seni seven Eren ❤️
+    </p>
+  </article>
+</section>
+
+<!-- GELECEK MEKTUBU -->
+<section id="future">
+  <div class="eyebrow">GELECEKTEN BİR MESAJ</div>
+  <h2>Gelecekteki Bize...</h2>
+
+  <div class="future-card glass">
+    <h3>31 Aralık 2027'de Açılacak ❤️</h3>
+    <p id="futureLock">Bu mektup zamanı geldiğinde açılacak. Biraz sabır...</p>
+
+    <div id="futureContent" class="hidden">
+      <h3>Merhaba gelecekteki biz!</h3>
+      <p>Umarım hâlâ birlikte gülüyoruz, yeni hayaller kuruyoruz ve birbirimizi mutlu ediyoruz. Bu mektubu yazan Eren, gelecekteki Eren'e ve Irmak'a kocaman sevgiler gönderiyor. ❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- ŞİFRELİ KUTU -->
+<section id="secret">
+  <div class="eyebrow">SADECE İKİMİZE ÖZEL</div>
+  <h2>Gizli Bir Kutum Var 🔐</h2>
+  <p class="description">Bu kutunun anahtarı bizim için özel olan tarih.</p>
+
+  <div class="secret-card glass">
+    <div style="font-size:45px">🔒</div>
+    <input id="secretPassword" type="password" inputmode="numeric" maxlength="8" placeholder="Şifreyi gir..." autocomplete="off">
+    <button class="gold-btn" id="unlockSecret">Kutuyu Aç ❤️</button>
+    <p id="secretFeedback"></p>
+    <div id="secretMessage" class="hidden" style="margin-top:25px;line-height:2">
+      <h3 style="font-family:'Great Vibes',cursive;font-size:40px;color:var(--gold)">Sana bir sır vereyim...</h3>
+      <p>Benim en güzel tesadüfüm sensin Irmak. İyi ki hayatımdasın. ❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- YILDIZ HARİTASI -->
+<section id="stars">
+  <div class="eyebrow">BİZİM GÖKYÜZÜMÜZ</div>
+  <h2>Yıldızlarımız ✨</h2>
+  <p class="description">Altı yıldızı da bul. Her yıldızın sana söyleyeceği bir şey var.</p>
+
+  <div class="star-map" id="starMap">
+    <button class="map-star" style="left:15%;top:20%" data-message="Sen benim en parlak yıldızımsın.">✦</button>
+    <button class="map-star" style="left:43%;top:13%" data-message="Seninle her gece daha güzel.">✦</button>
+    <button class="map-star" style="left:76%;top:25%" data-message="Dileklerimin en güzeli sensin.">✦</button>
+    <button class="map-star" style="left:25%;top:66%" data-message="Yolum hep sana çıksın.">✦</button>
+    <button class="map-star" style="left:58%;top:72%" data-message="Birlikte daha nice yıldızlara bakalım.">✦</button>
+    <button class="map-star" style="left:85%;top:77%" data-message="Sonsuza kadar sen. ❤️">✦</button>
+  </div>
+
+  <p id="starMessage">Yıldızlardan birine dokun...</p>
+</section>
+
+<!-- KAZI KARTI -->
+<section id="scratch">
+  <div class="eyebrow">KÜÇÜK BİR SÜRPRİZ</div>
+  <h2>Üstünü Kazı ve Mesajını Gör ❤️</h2>
+  <p class="description">Parmağınla veya farenle kartın üzerini sil.</p>
+
+  <div class="scratch-box">
+    <div id="scratchMessage">İyi ki varsın Irmak. Seni çok seviyorum! ❤️</div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+</section>
+
+<!-- SÜRPRİZLER -->
+<section id="surprises">
+  <div class="eyebrow">SANA ÖZEL</div>
+  <h2>Küçük Sürprizlerim</h2>
+
+  <div class="cards">
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=85" alt="Yılbaşı ağacı" loading="lazy">
+      <div class="card-body">
+        <h3>Bir Dilek</h3>
+        <p>Yeni yıldaki en güzel dileğim sensin.</p>
+        <button data-message="Yeni yılda tek dileğim, birlikte daha nice güzel günler geçirmek. ❤️">Aç →</button>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21d?auto=format&fit=crop&w=800&q=85" alt="Romantik ışıklar" loading="lazy">
+      <div class="card-body">
+        <h3>Bir Anı</h3>
+        <p>Seninle geçirdiğim her an çok değerli.</p>
+        <button data-message="En sevdiğim anılarımın içinde hep sen varsın. ❤️">Aç →</button>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=800&q=85" alt="Hediye kutusu" loading="lazy">
+      <div class="card-body">
+        <h3>Sana Bir Hediye</h3>
+        <p>Bu hediye kelimelerle anlatılamaz.</p>
+        <button data-message="Sana verebileceğim en güzel hediye, sevgim ve zamanım. ❤️">Aç →</button>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=85" alt="Birlikte mutlu anlar" loading="lazy">
+      <div class="card-body">
+        <h3>Bir Hayal</h3>
+        <p>Birlikte gerçekleştireceğimiz nice hayal.</p>
+        <button data-message="Bir gün dönüp baktığımızda ne güzel bir hikâye yazmışız diyelim. ❤️">Aç →</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- KALP -->
+<section id="heart">
+  <div class="eyebrow">KALBİMİN SAHİBİ</div>
+  <h2>Kalbime Dokun</h2>
+  <button class="big-heart" id="touchHeartButton">❤️</button>
+  <p id="heartMessage">Kalbim senin için atıyor...</p>
+</section>
+
+<!-- HAYALLER -->
+<section id="dreams">
+  <div class="eyebrow">BİRLİKTE</div>
+  <h2>Hayallerimiz</h2>
+
+  <div class="dream-card glass">
+    <p>
+      Birlikte yeni yerler keşfetmek...<br>
+      Daha çok gülmek...<br>
+      Güzel anılar biriktirmek...<br>
+      Zor günlerde birbirimize destek olmak...<br>
+      Ve her yeni yılda yeniden dilek tutmak.
+    </p>
+    <p style="color:var(--gold);margin-top:20px">En güzel hayalim, seninle olan geleceğim. ❤️</p>
+  </div>
+</section>
+
+<!-- MÜZİK -->
+<section id="music">
+  <div class="eyebrow">BİZİM ŞARKIMIZ</div>
+  <h2>Biraz Müzik 🎵</h2>
+
+  <div class="music-card glass">
+    <p>Bu şarkı çalarken aklıma hep sen geliyorsun.</p>
+    <audio id="loveMusic" controls preload="none">
+      <source src="./musicsarki.mp3" type="audio/mpeg">
+      Tarayıcınız ses oynatmayı desteklemiyor.
+    </audio>
+    <p style="font-size:12px;color:#d8c5b9;margin-top:12px">Müzik dosyasının adı: musicsarki.mp3</p>
+  </div>
+</section>
+
+<!-- SAYAÇ -->
+<section id="counter">
+  <div class="eyebrow">BİZİM ZAMANIMIZ</div>
+  <h2>Birlikte Geçen Zaman</h2>
+  <p class="description">15 Aralık 2025'ten beri...</p>
+
+  <div class="love-counter">
+    <div><strong id="loveDays">0</strong><small>Gün</small></div>
+    <div><strong id="loveHours">0</strong><small>Saat</small></div>
+    <div><strong id="loveMinutes">0</strong><small>Dakika</small></div>
+    <div><strong id="loveSeconds">0</strong><small>Saniye</small></div>
+  </div>
+
+  <div style="margin-top:55px">
+    <h2 style="font-size:35px">Yeni Yıla Kalan</h2>
+    <div class="timer">
+      <div class="timer-box"><strong id="days">0</strong><small>Gün</small></div>
+      <div class="timer-box"><strong id="hours">0</strong><small>Saat</small></div>
+      <div class="timer-box"><strong id="minutes">0</strong><small>Dakika</small></div>
+      <div class="timer-box"><strong id="seconds">0</strong><small>Saniye</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FİNAL -->
+<section id="final">
+  <div class="eyebrow">HER ŞEYİN SONUNDA</div>
+  <h2>Sonsuza Kadar Sen ❤️</h2>
+  <p>İyi ki varsın Irmak...</p>
+  <button class="big-heart" id="heartButton">❤️</button>
+</section>
+
+</main>
+
+<footer>
+  Irmak & Eren • 15.12.2025 ❤️
+  <br><br>
+  Birlikte yazdığımız hikâyenin sonu yok...
+</footer>
+
+<!-- MESAJ PENCERESİ -->
+<div id="modal">
+  <div class="modal-card">
+    <button id="closeModal">×</button>
+    <div style="font-size:35px;margin-bottom:15px">❤️</div>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+/* TEMEL YARDIMCILAR */
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+/* AÇILIŞ */
+
+$("#enterButton").addEventListener("click", () => {
+  $("#intro").classList.add("hide");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* MENÜ */
+
+$("#menuButton").addEventListener("click", () => {
+  $("#navigation").classList.toggle("open");
+});
+
+$$(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("#navigation").classList.remove("open");
+  });
+});
+
+/* MODAL */
+
+function showMessage(message) {
+  $("#modalText").textContent = message;
+  $("#modal").classList.add("open");
+}
+
+function closeModal() {
+  $("#modal").classList.remove("open");
+}
+
+$("#closeModal").addEventListener("click", closeModal);
+
+$("#modal").addEventListener("click", (event) => {
+  if (event.target.id === "modal") closeModal();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeModal();
+});
+
+$$("[data-message]").forEach(button => {
+  button.addEventListener("click", () => {
+    showMessage(button.dataset.message);
+  });
+});
+
+/* KAR YAĞIŞI */
+
+const snowContainer = $("#snow");
+
+function createSnow() {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+  flake.textContent = Math.random() > .5 ? "❄" : "·";
+
+  const size = Math.random() * 9 + 5;
+  const duration = Math.random() * 8 + 7;
+
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = size + "px";
+  flake.style.opacity = Math.random() * .7 + .2;
+  flake.style.animationDuration = duration + "s";
+
+  snowContainer.appendChild(flake);
+  setTimeout(() => flake.remove(), duration * 1000);
+}
+
+for (let i=0; i<45; i++) {
+  setTimeout(createSnow, i * 100);
+}
+
+setInterval(createSnow, 220);
+
+/* KAR KÜRESİ */
+
+function globeSnow() {
+  const container = $("#globeSnow");
+
+  for (let i=0; i<35; i++) {
+    const flake = document.createElement("span");
+    flake.className = "globe-flake";
+    flake.textContent = "❄";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (Math.random() * 8 + 5) + "px";
+    flake.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    flake.style.animationDelay = Math.random() * 2 + "s";
+    container.appendChild(flake);
+
+    setTimeout(() => flake.remove(), 5000);
+  }
+}
+
+$("#shakeGlobeButton").addEventListener("click", () => {
+  const globe = $("#shakeGlobe");
+  globe.classList.remove("shaking");
+  void globe.offsetWidth;
+  globe.classList.add("shaking");
+
+  globeSnow();
+  $("#globeMessage").textContent = "Bütün kar taneleri senin için yağıyor. ❤️";
+
+  setTimeout(() => globe.classList.remove("shaking"), 700);
+});
+
+/* ŞİFRELİ KUTU */
+
+const SECRET_PASSWORD = "15122025";
+
+$("#unlockSecret").addEventListener("click", unlockSecret);
+
+$("#secretPassword").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") unlockSecret();
+});
+
+function unlockSecret() {
+  const password = $("#secretPassword").value;
+
+  if (password === SECRET_PASSWORD) {
+    $("#secretFeedback").textContent = "Kutun açıldı! ❤️";
+    $("#secretMessage").classList.remove("hidden");
+  } else {
+    $("#secretFeedback").textContent = "Bu tarih doğru değil. Tekrar dene ❤️";
+    $("#secretPassword").value = "";
+  }
+}
+
+/* GELECEK MEKTUBU */
+
+function checkFutureLetter() {
+  const unlockDate = new Date(2027, 11, 31, 0, 0, 0);
+  const now = new Date();
+
+  if (now >= unlockDate) {
+    $("#futureLock").classList.add("hidden");
+    $("#futureContent").classList.remove("hidden");
+  }
+}
+
+checkFutureLetter();
+
+/* YILDIZ HARİTASI */
+
+let selectedStars = 0;
+
+$$(".map-star").forEach(star => {
+  star.addEventListener("click", () => {
+    if (star.classList.contains("selected")) return;
+
+    star.classList.add("selected");
+    selectedStars++;
+
+    $("#starMessage").textContent = star.dataset.message;
+
+    if (selectedStars === 6) {
+      setTimeout(() => {
+        showMessage("Altı yıldız, altı dilek... Hepsinin ortak noktası sensin Irmak. Sonsuza kadar sen! ❤️");
+      }, 500);
+    }
+  });
+});
+
+/* KAZI KARTI */
+
+const canvas = $("#scratchCanvas");
+const ctx = canvas.getContext("2d");
+
+function setupScratch() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  const gradient = ctx.createLinearGradient(0,0,rect.width,rect.height);
+  gradient.addColorStop(0,"#d3a95e");
+  gradient.addColorStop(.5,"#f9e8bd");
+  gradient.addColorStop(1,"#a87835");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,rect.width,rect.height);
+
+  ctx.fillStyle = "#5c351c";
+  ctx.font = "600 20px Poppins";
+  ctx.textAlign = "center";
+  ctx.fillText("BURAYI KAZI ✨",rect.width/2,rect.height/2);
+
+  ctx.globalCompositeOperation = "destination-out";
+}
+
+setupScratch();
+
+let scratching = false;
+
+function scratchAt(event) {
+  if (!scratching) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  ctx.beginPath();
+  ctx.arc(x,y,23,0,Math.PI*2);
+  ctx.fill();
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+  scratching = true;
+  canvas.setPointerCapture(event.pointerId);
+  scratchAt(event);
+});
+
+canvas.addEventListener("pointermove", scratchAt);
+
+canvas.addEventListener("pointerup", () => scratching = false);
+canvas.addEventListener("pointercancel", () => scratching = false);
+
+/* KALP EFEKTLERİ */
+
+function createHeart(x,y) {
+  const heart = document.createElement("span");
+  heart.className = "heart-particle";
+  heart.textContent = Math.random() > .5 ? "❤️" : "💗";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+  heart.style.position = "fixed";
+  heart.style.zIndex = "1500";
+  heart.style.pointerEvents = "none";
+  heart.style.fontSize = (Math.random()*18+15) + "px";
+  heart.style.transition = "transform 2s,opacity 2s";
+
+  document.body.appendChild(heart);
+
+  requestAnimationFrame(() => {
+    heart.style.transform = `translate(${Math.random()*100-50}px,-140px) scale(.5)`;
+    heart.style.opacity = "0";
+  });
+
+  setTimeout(() => heart.remove(),2000);
+}
+
+$("#touchHeartButton").addEventListener("click", (event) => {
+  const rect = event.currentTarget.getBoundingClientRect();
+
+  for (let i=0; i<12; i++) {
+    createHeart(
+      rect.left + rect.width/2,
+      rect.top + rect.height/2
+    );
+  }
+
+  $("#heartMessage").textContent = "Kalbimin en güzel yeri senin. ❤️";
+});
+
+$("#heartButton").addEventListener("click", (event) => {
+  const rect = event.currentTarget.getBoundingClientRect();
+
+  for (let i=0; i<25; i++) {
+    createHeart(rect.left + rect.width/2,rect.top + rect.height/2);
+  }
+
+  showMessage("Sonsuza kadar sen Irmak. İyi ki varsın. ❤️");
+});
+
+/* SAYAÇ */
+
+const relationshipStart = new Date(2025,11,15,0,0,0);
+
+function updateCounters() {
+  const now = new Date();
+
+  let difference = Math.max(0,now - relationshipStart);
+
+  const totalSeconds = Math.floor(difference / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  $("#loveDays").textContent = days;
+  $("#loveHours").textContent = hours;
+  $("#loveMinutes").textContent = minutes;
+  $("#loveSeconds").textContent = seconds;
+
+  let newYear = new Date(now.getFullYear()+1,0,1,0,0,0);
+
+  if (now.getMonth() === 0 && now.getDate() === 1) {
+    newYear = new Date(now.getFullYear()+1,0,1,0,0,0);
+  }
+
+  const remaining = Math.max(0,newYear-now);
+
+  const total = Math.floor(remaining/1000);
+
+  $("#days").textContent = Math.floor(total/86400);
+  $("#hours").textContent = Math.floor((total%86400)/3600);
+  $("#minutes").textContent = Math.floor((total%3600)/60);
+  $("#seconds").textContent = total%60;
+}
+
+updateCounters();
+setInterval(updateCounters,1000);
+
+/* KAYDIRINCA GÖRÜNME */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+$$(".reveal").forEach(element => observer.observe(element));
+
+/* KIRIK FOTOĞRAF YEDEĞİ */
+
+$$("img").forEach(img => {
+  img.addEventListener("error", () => {
+    img.style.background = "linear-gradient(135deg,#24101a,#59616b)";
+    img.alt = "Görsel yüklenemedi. İnternet bağlantını kontrol et.";
+  });
+});
+</script>
+
 </body>
 </html>
