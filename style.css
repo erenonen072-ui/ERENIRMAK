@@ -1231,3 +1231,109 @@ body {
     font-size: 205px;
   }
 }
+
+/* GERÇEK FOTOĞRAFLAR */
+
+.tree-scene {
+  width: min(100%, 650px);
+  height: 520px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #101820;
+  border: 1px solid #d8ad69;
+  box-shadow: 0 25px 70px #0009;
+}
+
+.tree-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 8s ease;
+}
+
+.tree-scene:hover .tree-photo {
+  transform: scale(1.07);
+}
+
+.tree-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #120509aa,
+    transparent 45%,
+    #0002
+  );
+  pointer-events: none;
+}
+
+.tree-ornaments {
+  z-index: 2;
+}
+
+/* GERÇEK KAR KÜRESİ */
+
+.real-globe {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  position: relative;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #101820;
+  box-shadow: 0 25px 65px #0009;
+  border: 1px solid #d9b875;
+  transition: transform .4s ease;
+}
+
+.real-globe img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.real-globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    #ffffff33,
+    transparent 35%,
+    transparent 75%,
+    #ffffff15
+  );
+}
+
+#globeSnow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.real-globe.shake {
+  animation: globeShake .6s ease;
+}
+
+@keyframes globeShake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-5deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(3deg); }
+}
+
+@media (max-width: 600px) {
+  .tree-scene {
+    height: 390px;
+  }
+
+  .real-globe {
+    width: 100%;
+  }
+}
