@@ -1,612 +1,369 @@
 
-/* ======================================
-   IRMAK & EREN — WEBSITE INTERACTIONS ❤️
-====================================== */
+"use strict";
 
-const $ = selector => document.querySelector(selector);
-const $$ = selector => document.querySelectorAll(selector);
-
-/* AÇILIŞ */
-const intro = $("#intro");
-const mainSite = $("#mainSite");
-const enterButton = $("#enterButton");
-
-enterButton?.addEventListener("click", () => {
-  intro?.classList.add("hide");
-
-  setTimeout(() => {
-    intro?.classList.add("hidden");
-    mainSite?.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, 900);
-
-  createHeartBurst(innerWidth / 2, innerHeight / 2, 20);
-});
-
-/* GENEL KAR YAĞIŞI */
-const snow = $("#snow");
-
-function createSnow() {
-  if (!snow) return;
-
-  const amount = innerWidth < 600 ? 30 : 60;
-
-  for (let i = 0; i < amount; i++) {
-    const flake = document.createElement("span");
-
-    flake.className = "snowflake";
-    flake.textContent = Math.random() > .5 ? "❄" : "•";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.animationDuration = 7 + Math.random() * 12 + "s";
-    flake.style.animationDelay = -Math.random() * 15 + "s";
-    flake.style.fontSize = 5 + Math.random() * 12 + "px";
-    flake.style.opacity = .25 + Math.random() * .7;
-
-    snow.appendChild(flake);
-  }
-}
-
-createSnow();
-
-/* MOBİL MENÜ */
-const menuButton = $("#menuButton");
-const navigation = $("#navigation");
-
-menuButton?.addEventListener("click", () => {
-  navigation?.classList.toggle("open");
-
-  if (navigation) {
-    menuButton.textContent =
-      navigation.classList.contains("open") ? "×" : "☰";
-  }
-});
-
-navigation?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    if (menuButton) menuButton.textContent = "☰";
-  });
-});
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 /* MESAJ PENCERESİ */
-const modal = $("#messageModal");
-const modalMessage = $("#modalMessage");
 
-function openModal(message) {
-  if (!modal || !modalMessage) return;
-
-  modalMessage.textContent = message || "Seni çok seviyorum. ❤️";
-  modal.classList.remove("hidden");
+function showMessage(message) {
+  $("#modalText").textContent = message;
+  $("#modal").classList.add("show");
 }
 
 function closeModal() {
-  modal?.classList.add("hidden");
+  $("#modal").classList.remove("show");
 }
 
-$("#closeModal")?.addEventListener("click", closeModal);
+$("#closeModal").addEventListener("click", closeModal);
 
-modal?.addEventListener("click", event => {
-  if (event.target === modal) closeModal();
+$("#modal").addEventListener("click", (event) => {
+  if (event.target.id === "modal") closeModal();
 });
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeModal();
 });
 
-/* KALP ANİMASYONU */
-function createHeartBurst(x, y, amount = 12) {
-  for (let i = 0; i < amount; i++) {
-    const heart = document.createElement("span");
+$$("[data-message]").forEach((button) => {
+  button.addEventListener("click", () => {
+    showMessage(button.dataset.message);
+  });
+});
 
+/* AÇILIŞ */
+
+$("#enterButton").addEventListener("click", () => {
+  $("#intro").classList.add("hide");
+  document.body.classList.add("entered");
+  createHeart(window.innerWidth / 2, window.innerHeight / 2);
+});
+
+/* MOBİL MENÜ */
+
+$("#menuButton").addEventListener("click", () => {
+  $("#navigation").classList.toggle("open");
+});
+
+$$(".nav-links a").forEach((link) => {
+  link.addEventListener("click", () => {
+    $("#navigation").classList.remove("open");
+  });
+});
+
+/* KAR YAĞIŞI */
+
+const snowContainer = $("#snow");
+
+function createSnow() {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+  flake.textContent = "❄";
+
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.opacity = Math.random() * 0.7 + 0.2;
+  flake.style.fontSize = Math.random() * 10 + 8 + "px";
+  flake.style.animationDuration = Math.random() * 6 + 6 + "s";
+
+  snowContainer.appendChild(flake);
+
+  setTimeout(() => flake.remove(), 13000);
+}
+
+setInterval(createSnow, 250);
+
+/* KALP PARÇACIKLARI */
+
+function createHeart(x, y) {
+  for (let i = 0; i < 7; i++) {
+    const heart = document.createElement("span");
     heart.className = "heart-particle";
-    heart.textContent = Math.random() > .5 ? "♥" : "♡";
-    heart.style.left = x + (Math.random() - .5) * 160 + "px";
-    heart.style.top = y + (Math.random() - .5) * 80 + "px";
-    heart.style.fontSize = 15 + Math.random() * 25 + "px";
-    heart.style.animationDuration = 1.3 + Math.random() + "s";
+    heart.textContent = "♥";
+    heart.style.left = x + (Math.random() * 80 - 40) + "px";
+    heart.style.top = y + (Math.random() * 50 - 25) + "px";
+    heart.style.fontSize = Math.random() * 20 + 12 + "px";
 
     document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 2500);
+    setTimeout(() => heart.remove(), 2100);
   }
 }
 
-/* AĞAÇ IŞIKLARI */
-const treeScene = $("#treeScene");
-const treeMagic = $("#treeMagic");
-
-treeMagic?.addEventListener("click", () => {
-  treeScene?.classList.toggle("magic-on");
-
-  const active = treeScene?.classList.contains("magic-on");
-
-  treeMagic.textContent = active
-    ? "Işıkları söndür ✨"
-    : "Ağacın ışıklarını yak ✨";
-
-  createHeartBurst(innerWidth / 2, innerHeight / 2, 25);
+document.addEventListener("click", (event) => {
+  if (event.target.closest("button.gold-btn")) {
+    createHeart(event.clientX, event.clientY);
+  }
 });
 
-/* AĞACIN SÜSLERİ */
-$$(".tree-ornaments button").forEach(ornament => {
-  ornament.addEventListener("click", event => {
-    event.stopPropagation();
+/* AĞAÇ */
 
-    openModal(ornament.dataset.treeMessage);
-    createHeartBurst(innerWidth / 2, innerHeight / 2, 10);
-  });
-});
-
-/* AĞACIN YILDIZI */
-$("#treeStar")?.addEventListener("click", () => {
-  openModal(
-    "Yıldızımın altında tek bir dileğim var: Seninle nice güzel yıllara. ❤️"
-  );
-
-  createHeartBurst(innerWidth / 2, innerHeight / 2, 25);
-});
-
-/* AĞACIN ALTINDAKİ HEDİYELER */
-$$(".tree-gift").forEach(gift => {
-  gift.addEventListener("click", () => {
-    openModal(gift.dataset.message);
-    createHeartBurst(innerWidth / 2, innerHeight / 2, 15);
-  });
+$("#treeWishButton").addEventListener("click", () => {
+  showMessage("Yeni yıldan tek dileğim var: Seninle daha nice güzel yıllar geçirmek. Seni seviyorum Irmak. ❤️");
 });
 
 /* KAR KÜRESİ */
+
 const globe = $("#shakeGlobe");
 const globeSnow = $("#globeSnow");
-const globeMessage = $("#globeMessage");
 
-function createGlobeSnow(amount = 55) {
-  if (!globeSnow) return;
+function createGlobeSnow() {
+  const flake = document.createElement("span");
+  flake.className = "globe-flake";
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = Math.random() * 12 + 8 + "px";
+  flake.style.animationDuration = Math.random() * 3 + 3 + "s";
 
-  for (let i = 0; i < amount; i++) {
-    const flake = document.createElement("span");
-
-    flake.className = "globe-flake";
-    flake.textContent = Math.random() > .7 ? "✦" : "•";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.animationDuration = 3 + Math.random() * 6 + "s";
-    flake.style.animationDelay = -Math.random() * 8 + "s";
-    flake.style.fontSize = 4 + Math.random() * 8 + "px";
-    flake.style.opacity = .3 + Math.random() * .7;
-
-    globeSnow.appendChild(flake);
-  }
+  globeSnow.appendChild(flake);
+  setTimeout(() => flake.remove(), 7000);
 }
 
-createGlobeSnow();
+setInterval(createGlobeSnow, 250);
 
-let globeClicks = 0;
-
-globe?.addEventListener("click", () => {
-  globe.classList.remove("shake");
+$("#shakeGlobeButton").addEventListener("click", () => {
+  globe.classList.remove("shaking");
   void globe.offsetWidth;
-  globe.classList.add("shake");
+  globe.classList.add("shaking");
 
-  globeClicks++;
+  $("#globeMessage").textContent = "Seninle her kış, bir masal gibi. ❤️";
 
-  const messages = [
-    "Bu küçük dünya bile seninle daha güzel. ❤️",
-    "Birlikte nice kış masallarına... ❄",
-    "Seninle her mevsim güzel. ♥",
-    "Bu kar küresindeki en güzel şey sensin.",
-    "Dileğim hep yanımda olman."
-  ];
-
-  if (globeMessage) {
-    globeMessage.textContent =
-      messages[(globeClicks - 1) % messages.length];
-  }
-
-  if (globeSnow) {
-    for (let i = 0; i < 35; i++) {
-      const flake = document.createElement("span");
-
-      flake.className = "globe-flake";
-      flake.textContent = Math.random() > .5 ? "❄" : "✦";
-      flake.style.left = Math.random() * 100 + "%";
-      flake.style.animationDuration = 2 + Math.random() * 3 + "s";
-      flake.style.fontSize = 8 + Math.random() * 10 + "px";
-
-      globeSnow.appendChild(flake);
-      setTimeout(() => flake.remove(), 5000);
-    }
-  }
-
-  setTimeout(() => globe.classList.remove("shake"), 700);
+  setTimeout(() => globe.classList.remove("shaking"), 700);
 });
 
-/* SÜRPRİZ KUTULARI */
-$$(".surprise-card").forEach(card => {
-  card.addEventListener("click", () => {
-    openModal(card.dataset.message);
-    createHeartBurst(innerWidth / 2, innerHeight / 2, 18);
-  });
-});
+/* GELECEK MEKTUBU */
 
-/* GİZLİ ŞİFRELİ KUTU */
-const secretPassword = $("#secretPassword");
-const unlockSecret = $("#unlockSecret");
-const secretFeedback = $("#secretFeedback");
-const secretMessage = $("#secretMessage");
-
-const SECRET_PASSWORD = "15122025";
-
-function checkSecretPassword() {
-  if (!secretPassword) return;
-
-  if (secretPassword.value.trim() === SECRET_PASSWORD) {
-    if (secretFeedback) {
-      secretFeedback.textContent = "Doğru şifre! ❤️";
-    }
-
-    secretMessage?.classList.remove("hidden");
-
-    createHeartBurst(innerWidth / 2, innerHeight / 2, 30);
-  } else {
-    if (secretFeedback) {
-      secretFeedback.textContent =
-        "Bu kez olmadı aşkım, tekrar dene. 💗";
-    }
-
-    secretPassword.value = "";
-  }
-}
-
-unlockSecret?.addEventListener("click", checkSecretPassword);
-
-secretPassword?.addEventListener("keydown", event => {
-  if (event.key === "Enter") checkSecretPassword();
-});
-
-/* YILDIZ HARİTASI — KALP OLUŞTURMA */
-const starMap = $("#starMap");
-const mapStars = [...$$(".map-star")];
-
-const heartPositions = [
-  [50, 22],
-  [35, 12],
-  [20, 22],
-  [25, 42],
-  [50, 75],
-  [75, 42]
-];
-
-let selectedStars = [];
-
-mapStars.forEach((star, index) => {
-  star.addEventListener("click", () => {
-    if (selectedStars.includes(index)) return;
-
-    selectedStars.push(index);
-    star.classList.add("star-selected");
-
-    const position = heartPositions[index] || [50, 50];
-
-    const heart = document.createElement("span");
-    heart.className = "star-heart-particle";
-    heart.textContent = "♥";
-    heart.style.left = position[0] + "%";
-    heart.style.top = position[1] + "%";
-
-    starMap?.appendChild(heart);
-
-    openModal(star.dataset.message);
-    createHeartBurst(innerWidth / 2, innerHeight / 2, 12);
-
-    if (selectedStars.length === mapStars.length) {
-      setTimeout(() => {
-        openModal(
-          "Yıldızlarımız birleşti ve gökyüzünde bir kalp oluştu. ❤️"
-        );
-
-        createHeartBurst(innerWidth / 2, innerHeight / 2, 45);
-      }, 500);
-    }
-  });
-});
-
-/* KAZI KAZAN GİZLİ MESAJ */
-const scratchCanvas = $("#scratchCanvas");
-
-if (scratchCanvas) {
-  const ctx = scratchCanvas.getContext("2d");
-  let scratching = false;
-  let scratchStarted = false;
-
-  function setupScratchCanvas() {
-    const rect = scratchCanvas.getBoundingClientRect();
-    const ratio = window.devicePixelRatio || 1;
-
-    scratchCanvas.width = rect.width * ratio;
-    scratchCanvas.height = rect.height * ratio;
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const gradient = ctx.createLinearGradient(
-      0, 0, rect.width, rect.height
-    );
-
-    gradient.addColorStop(0, "#f8e6b4");
-    gradient.addColorStop(.5, "#c9953e");
-    gradient.addColorStop(1, "#ffe7a4");
-
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, rect.width, rect.height);
-
-    ctx.fillStyle = "#69451b";
-    ctx.font = "600 20px Poppins";
-    ctx.textAlign = "center";
-    ctx.fillText("BURAYI KAZI ✨", rect.width / 2, rect.height / 2);
-
-    ctx.font = "28px sans-serif";
-    ctx.fillText("♥", rect.width / 2, rect.height / 2 + 45);
-  }
-
-  setupScratchCanvas();
-
-  function getScratchPosition(event) {
-    const rect = scratchCanvas.getBoundingClientRect();
-
-    return {
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top
-    };
-  }
-
-  function scratch(event) {
-    if (!scratching) return;
-
-    const position = getScratchPosition(event);
-
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath();
-    ctx.arc(position.x, position.y, 23, 0, Math.PI * 2);
-    ctx.fill();
-
-    scratchStarted = true;
-  }
-
-  scratchCanvas.addEventListener("pointerdown", event => {
-    scratching = true;
-    scratchCanvas.setPointerCapture(event.pointerId);
-    scratch(event);
-  });
-
-  scratchCanvas.addEventListener("pointermove", scratch);
-
-  scratchCanvas.addEventListener("pointerup", () => {
-    scratching = false;
-  });
-
-  scratchCanvas.addEventListener("pointercancel", () => {
-    scratching = false;
-  });
-
-  scratchCanvas.addEventListener("pointerleave", () => {
-    scratching = false;
-  });
-
-  window.addEventListener("resize", () => {
-    if (!scratchStarted) setupScratchCanvas();
-  });
-}
-
-/* GELECEK MEKTUBU — 31 ARALIK 2027 */
-const futureLetterContent = $("#futureLetterContent");
-const futureLetterLock = $("#futureLetterLock");
-
-function updateFutureLetter() {
-  const unlockDate = new Date(2027, 11, 31, 0, 0, 0);
+function checkFutureLetter() {
+  const unlockDate = new Date("2027-12-31T00:00:00");
   const now = new Date();
 
   if (now >= unlockDate) {
-    futureLetterContent?.classList.remove("hidden");
+    $("#futureLock").classList.add("hidden");
+    $("#futureContent").classList.remove("hidden");
+  }
+}
 
-    if (futureLetterLock) {
-      futureLetterLock.textContent =
-        "Mektubun artık açıldı. Geçmişten geleceğe sevgilerle. ❤️";
-    }
+checkFutureLetter();
+
+/* GİZLİ ŞİFRE */
+
+$("#unlockSecret").addEventListener("click", () => {
+  const password = $("#secretPassword").value.trim();
+
+  if (password === "15122025") {
+    $("#secretFeedback").textContent = "Doğru şifre! ❤️";
+    $("#secretMessage").classList.remove("hidden");
+    createHeart(window.innerWidth / 2, window.innerHeight / 2);
   } else {
-    futureLetterContent?.classList.add("hidden");
+    $("#secretFeedback").textContent = "Bu tarih değil. Tekrar dene. ❤️";
+    $("#secretMessage").classList.add("hidden");
+  }
+});
 
-    if (futureLetterLock) {
-      futureLetterLock.textContent =
-        "Bu mektup 31 Aralık 2027 tarihinde açılacak. ❤️";
-    }
+$("#secretPassword").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") $("#unlockSecret").click();
+});
+
+/* YILDIZLAR */
+
+$$(".map-star").forEach((star) => {
+  star.addEventListener("click", () => {
+    $$(".map-star").forEach((item) => item.classList.remove("selected"));
+    star.classList.add("selected");
+    $("#starMessage").textContent = star.dataset.message;
+  });
+});
+
+/* KAZI KARTI */
+
+const scratchCanvas = $("#scratchCanvas");
+const scratchCtx = scratchCanvas.getContext("2d");
+let scratching = false;
+let scratched = false;
+
+function setupScratch() {
+  const rect = scratchCanvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+
+  scratchCanvas.width = rect.width * ratio;
+  scratchCanvas.height = rect.height * ratio;
+
+  scratchCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  scratchCtx.globalCompositeOperation = "source-over";
+
+  const gradient = scratchCtx.createLinearGradient(0, 0, rect.width, rect.height);
+  gradient.addColorStop(0, "#f5e5c5");
+  gradient.addColorStop(0.5, "#b9a17b");
+  gradient.addColorStop(1, "#6f5a43");
+
+  scratchCtx.fillStyle = gradient;
+  scratchCtx.fillRect(0, 0, rect.width, rect.height);
+
+  scratchCtx.fillStyle = "#fff7ec";
+  scratchCtx.font = "bold 20px Poppins";
+  scratchCtx.textAlign = "center";
+  scratchCtx.fillText("BURAYI KAZI ✨", rect.width / 2, rect.height / 2);
+
+  scratchCtx.globalCompositeOperation = "destination-out";
+}
+
+function scratchAt(event) {
+  if (!scratching || scratched) return;
+
+  const rect = scratchCanvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  scratchCtx.beginPath();
+  scratchCtx.arc(x, y, 24, 0, Math.PI * 2);
+  scratchCtx.fill();
+
+  const pixels = scratchCtx.getImageData(
+    0, 0, scratchCanvas.width, scratchCanvas.height
+  ).data;
+
+  let transparent = 0;
+
+  for (let i = 3; i < pixels.length; i += 4) {
+    if (pixels[i] === 0) transparent++;
+  }
+
+  if (transparent / (pixels.length / 4) > 0.45) {
+    scratched = true;
+    scratchCanvas.style.opacity = "0";
+    scratchCanvas.style.pointerEvents = "none";
   }
 }
 
-updateFutureLetter();
-setInterval(updateFutureLetter, 60000);
-
-/* PERDELERİ AÇ */
-const openCurtains = $("#openCurtains");
-const curtainStage = $("#curtainStage");
-
-openCurtains?.addEventListener("click", () => {
-  curtainStage?.classList.add("curtains-open");
-
-  openCurtains.textContent = "Sürprizimiz açıldı ❤️";
-  openCurtains.disabled = true;
-
-  createHeartBurst(innerWidth / 2, innerHeight / 2, 40);
+scratchCanvas.addEventListener("pointerdown", (event) => {
+  scratching = true;
+  scratchCanvas.setPointerCapture(event.pointerId);
+  scratchAt(event);
 });
 
-/* KALBE DOKUN */
-const touchHeartButton = $("#touchHeartButton");
-const touchHeartMessage = $("#touchHeartMessage");
+scratchCanvas.addEventListener("pointermove", scratchAt);
 
-const heartMessages = [
-  "Kalbimin en güzel yeri senin. ❤️",
-  "Her gün yeniden seni seçiyorum.",
-  "İyi ki hayatımdasın Irmak.",
-  "Sen benim en güzel tesadüfümsün.",
-  "Bir ömür elini bırakmak istemiyorum. 💍"
-];
-
-let heartMessageIndex = 0;
-
-touchHeartButton?.addEventListener("click", () => {
-  if (touchHeartMessage) {
-    touchHeartMessage.textContent =
-      heartMessages[heartMessageIndex % heartMessages.length];
-
-    heartMessageIndex++;
-  }
-
-  createHeartBurst(innerWidth / 2, innerHeight / 2, 25);
+scratchCanvas.addEventListener("pointerup", () => {
+  scratching = false;
 });
 
-/* AŞK FİLMİ / METİN FRAGMANI */
-const playTrailer = $("#playTrailer");
-const trailerMessage = $("#trailerMessage");
-
-const trailerScenes = [
-  "Her şey bir gün başladı... ❤️",
-  "Sonra hayatıma sen girdin.",
-  "Birlikte güldük, birlikte hayaller kurduk.",
-  "Ve anladım ki en güzel hikâyem sensin.",
-  "Bu hikâyenin sonu yok... Sonsuza kadar sen. ❤️"
-];
-
-let trailerTimer;
-
-playTrailer?.addEventListener("click", () => {
-  if (!trailerMessage) return;
-
-  clearTimeout(trailerTimer);
-
-  let scene = 0;
-  playTrailer.disabled = true;
-
-  function showScene() {
-    trailerMessage.textContent = trailerScenes[scene];
-    trailerMessage.classList.remove("visible");
-
-    void trailerMessage.offsetWidth;
-    trailerMessage.classList.add("visible");
-
-    scene++;
-
-    if (scene < trailerScenes.length) {
-      trailerTimer = setTimeout(showScene, 2500);
-    } else {
-      playTrailer.disabled = false;
-      createHeartBurst(innerWidth / 2, innerHeight / 2, 35);
-    }
-  }
-
-  showScene();
+scratchCanvas.addEventListener("pointercancel", () => {
+  scratching = false;
 });
 
-/* SONSUZLUK */
-const infinityButton = $("#infinityButton");
-const infinityMessage = $("#infinityMessage");
+window.addEventListener("load", setupScratch);
 
-infinityButton?.addEventListener("click", () => {
-  if (infinityMessage) {
-    infinityMessage.textContent =
-      "Bir başlangıcımız var ama sevgimizin sonu yok. ∞❤️";
-  }
+/* KALP */
 
-  createHeartBurst(innerWidth / 2, innerHeight / 2, 30);
+$("#touchHeartButton").addEventListener("click", () => {
+  $("#heartMessage").textContent = "Kalbim her attığında seni seçiyor Irmak. ❤️";
+  createHeart(window.innerWidth / 2, window.innerHeight / 2);
 });
 
-/* SON KALP */
-const heartButton = $("#heartButton");
+/* ZAMANI DURDUR */
 
-heartButton?.addEventListener("click", () => {
-  createHeartBurst(innerWidth / 2, innerHeight * .7, 45);
+let timeStopTimer;
 
-  heartButton.textContent = "Benim en güzel dileğim sensin ♥";
+$("#timeStopButton").addEventListener("click", () => {
+  document.body.classList.add("time-stopped");
 
-  setTimeout(() => {
-    heartButton.textContent = "Sana kocaman bir kalp ♥";
-  }, 3500);
+  showMessage("Bir anlığına zamanı durdursam, seninle geçen bu güzel anı saklardım. ❤️");
+
+  clearTimeout(timeStopTimer);
+
+  timeStopTimer = setTimeout(() => {
+    document.body.classList.remove("time-stopped");
+  }, 4000);
 });
 
-/* YENİ YIL GERİ SAYIMI */
-function updateCountdown() {
-  const now = new Date();
-  const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-
-  const difference = Math.max(0, target.getTime() - now.getTime());
-
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference % 86400000) / 3600000);
-  const minutes = Math.floor((difference % 3600000) / 60000);
-  const seconds = Math.floor((difference % 60000) / 1000);
-
-  if ($("#days")) $("#days").textContent = String(days).padStart(2, "0");
-  if ($("#hours")) $("#hours").textContent = String(hours).padStart(2, "0");
-  if ($("#minutes")) $("#minutes").textContent = String(minutes).padStart(2, "0");
-  if ($("#seconds")) $("#seconds").textContent = String(seconds).padStart(2, "0");
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-/* BİRLİKTE GEÇEN ZAMAN ❤️ */
-const relationshipStart = new Date(2025, 11, 15, 0, 0, 0);
-
-function updateLoveCounter() {
-  const now = new Date();
-  const difference = Math.max(
-    0,
-    now.getTime() - relationshipStart.getTime()
-  );
-
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference % 86400000) / 3600000);
-  const minutes = Math.floor((difference % 3600000) / 60000);
-  const seconds = Math.floor((difference % 60000) / 1000);
-
-  if ($("#loveDays")) $("#loveDays").textContent = days;
-  if ($("#loveHours")) $("#loveHours").textContent = String(hours).padStart(2, "0");
-  if ($("#loveMinutes")) $("#loveMinutes").textContent = String(minutes).padStart(2, "0");
-  if ($("#loveSeconds")) $("#loveSeconds").textContent = String(seconds).padStart(2, "0");
-}
-
-updateLoveCounter();
-setInterval(updateLoveCounter, 1000);
+$("#closeModal").addEventListener("click", () => {
+  document.body.classList.remove("time-stopped");
+});
 
 /* MÜZİK */
-const loveMusic = $("#loveMusic");
 
-loveMusic?.addEventListener("error", () => {
-  console.warn("Müzik dosyası bulunamadı. musicsarki.mp3 yolunu kontrol et.");
+const music = $("#loveMusic");
+const musicButton = $("#musicButton");
+
+musicButton.addEventListener("click", async () => {
+  try {
+    if (music.paused) {
+      await music.play();
+      musicButton.textContent = "Ⅱ Şarkıyı Durdur";
+      $("#musicStatus").textContent = "Şarkımız çalıyor. ❤️";
+    } else {
+      music.pause();
+      musicButton.textContent = "▶ Şarkımızı Başlat";
+      $("#musicStatus").textContent = "Müzik duraklatıldı.";
+    }
+  } catch (error) {
+    $("#musicStatus").textContent = "Müzik dosyası bulunamadı. musicsarki.mp3 dosyasını kontrol et.";
+  }
 });
 
-loveMusic?.addEventListener("play", () => {
-  document.title = "♫ Irmak & Eren";
+music.addEventListener("ended", () => {
+  musicButton.textContent = "▶ Şarkımızı Başlat";
 });
 
-loveMusic?.addEventListener("pause", () => {
-  document.title = "Irmak ❤️ Sonsuza Kadar Sen";
-});
+/* SAYAÇ */
 
-/* BÖLÜMLERİN YUMUŞAK GÖRÜNÜŞÜ */
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: .12 });
+const relationshipStart = new Date("2025-12-15T00:00:00");
 
-  $$(
-    ".section, .reason-card, .surprise-card, .letter-card, .music-card"
-  ).forEach(element => {
-    element.classList.add("reveal");
-    observer.observe(element);
-  });
+function updateCounters() {
+  const now = new Date();
+  let difference = Math.max(0, now - relationshipStart);
+
+  const totalSeconds = Math.floor(difference / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  $("#loveDays").textContent = days;
+  $("#loveHours").textContent = hours;
+  $("#loveMinutes").textContent = minutes;
+  $("#loveSeconds").textContent = seconds;
+
+  const nextYear = new Date(now.getFullYear() + 1, 0, 1);
+  const remaining = Math.max(0, Math.floor((nextYear - now) / 1000));
+
+  $("#days").textContent = Math.floor(remaining / 86400);
+  $("#hours").textContent = Math.floor((remaining % 86400) / 3600);
+  $("#minutes").textContent = Math.floor((remaining % 3600) / 60);
+  $("#seconds").textContent = remaining % 60;
 }
 
-console.log("Irmak & Eren sitesi hazır ❤️");
+updateCounters();
+setInterval(updateCounters, 1000);
+
+/* FİNAL */
+
+$("#heartButton").addEventListener("click", () => {
+  showMessage("Irmak, hayatımın en güzel hikâyesisin. İyi ki varsın. Sonsuza kadar sen. ❤️");
+  createHeart(window.innerWidth / 2, window.innerHeight / 2);
+});
+
+/* BÖLÜMLERİN GÖRÜNME ANİMASYONU */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+$$("section").forEach((section) => {
+  section.classList.add("reveal");
+  observer.observe(section);
+});
+
+/* GÖRSEL HATA KONTROLÜ */
+
+$$("img").forEach((img) => {
+  img.addEventListener("error", () => {
+    img.style.background = "linear-gradient(135deg, #39101c, #100509)";
+    img.alt = "Görsel yüklenemedi";
+  });
+});
